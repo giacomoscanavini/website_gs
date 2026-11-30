@@ -343,10 +343,12 @@
       <p class="sidebar-heading">Topics</p>
       <nav class="category-nav" aria-label="Topics">
         <button class="nav-item active" type="button" data-nav="definition-decomposition" aria-current="page"><span>Definition and Decomposition</span></button>
-        <button class="nav-item" type="button" data-nav="correlation-stationarity"><span>Correlation and Stationarity</span></button>
+        <button class="nav-item" type="button" data-nav="correlation"><span>Correlation, ACF and PACF</span></button>
+        <button class="nav-item" type="button" data-nav="stationarity"><span>Stationarity</span></button>
         <button class="nav-item" type="button" data-nav="univariate-models"><span>Univariate Models</span></button>
         <button class="nav-item" type="button" data-nav="volatility-models"><span>Volatility Models</span></button>
-        <button class="nav-item" type="button" data-nav="backtesting"><span>Leakage, Look-Ahead Bias and Backtesting</span></button>
+        <button class="nav-item" type="button" data-nav="cross-validation"><span>Cross-Validation</span></button>
+        <button class="nav-item" type="button" data-nav="backtesting"><span>Backtesting</span></button>
               <button class="nav-item" type="button" data-nav="forecast-evaluation"><span>Forecast Evaluation</span></button>
 </nav>
 
@@ -439,8 +441,8 @@
           </article>
         </section>
 
-        <section class="category-page" id="page-correlation-stationarity" data-category="correlation-stationarity" aria-labelledby="correlation-stationarity-title" hidden>
-          <div class="page-heading"><h1 id="correlation-stationarity-title">Correlation and Stationarity</h1></div>
+        <section class="category-page" id="page-correlation" data-category="correlation" aria-labelledby="correlation-title" hidden>
+          <div class="page-heading"><h1 id="correlation-title">Correlation, Autocorrelation and Partial Autocorrelation</h1></div>
           <article class="problem topic" id="ts-cross-correlation" data-id="ts-cross-correlation" data-title="Correlation Between Time Series" data-summary="Contemporaneous Pearson correlation, cross-correlation and lead-lag relationships" data-keywords="Pearson Spearman cross covariance CCF lag lead correlation coefficient">
             <header class="problem-header"><div class="problem-heading"><h2>Correlation Between Time Series</h2></div></header>
             <div class="topic-body">
@@ -499,7 +501,26 @@
 </tbody></table></div>
 </div>
           </article>
-          <article class="problem topic" id="ts-autocorrelation-tests" data-id="ts-autocorrelation-tests" data-title="Tests for Autocorrelation" data-summary="ACF confidence bands, Ljung–Box, Durbin–Watson and Breusch–Godfrey" data-keywords="Ljung Box portmanteau Q statistic Durbin Watson Breusch Godfrey serial residual diagnostic">
+          <article class="problem topic" id="ts-partial-autocorrelation" data-id="ts-partial-autocorrelation" data-title="Partial Autocorrelation (PACF)" data-summary="Linear correlation at a lag after removing intermediate lags" data-keywords="PACF partial autocorrelation lag regression AR order direct indirect">
+<header class="problem-header"><div class="problem-heading"><h2>Partial Autocorrelation (PACF)</h2></div></header>
+<div class="topic-body">
+
+<p>The ACF measures the total linear association between \(Y_t\) and \(Y_{t-k}\). The <strong>partial autocorrelation function (PACF)</strong> removes the linear effects of the intermediate observations \(Y_{t-1},\ldots,Y_{t-k+1}\).</p>
+<p>Regress \(Y_t\) and \(Y_{t-k}\) separately on the intermediate observations (with an intercept), and let \(u_t\) and \(v_t\) denote the corresponding residuals. Then</p>
+<div class="math-block">\[\operatorname{PACF}(k)=\operatorname{Corr}(u_t,v_t),\qquad \operatorname{PACF}(1)=\rho(1).\]</div>
+<p>Equivalently, for a weakly stationary process with a nonsingular lag covariance matrix, the population PACF at lag \(k\) is the last coefficient in the linear regression on the first \(k\) lags:</p>
+<div class="math-block">\[Y_t=a+\phi_{k,1}Y_{t-1}+\cdots+\phi_{k,k}Y_{t-k}+e_t,\qquad \operatorname{PACF}(k)=\phi_{k,k}.\]</div>
+<div class="la-derivation"><h4>Partial autocorrelation at lag 2</h4>
+<p>After standardizing the stationary series, the two lag-2 regression coefficients satisfy the normal equations</p>
+<div class="math-block">\[\begin{aligned}\rho(1)&amp;=\phi_{2,1}+\rho(1)\phi_{2,2},\\\rho(2)&amp;=\rho(1)\phi_{2,1}+\phi_{2,2}.\end{aligned}\]</div>
+<p>Substituting the first equation into the second gives</p>
+<div class="math-block">\[\boxed{\operatorname{PACF}(2)=\phi_{2,2}=\frac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}}.\]</div></div>
+<div class="la-example"><h3>Example: AR(1)</h3><p>For a stationary AR(1) with \(\phi=0.8\), \(\rho(1)=0.8\) and \(\rho(2)=0.64\). Therefore</p><div class="math-block">\[\operatorname{PACF}(2)=\frac{0.64-0.8^2}{1-0.8^2}=0.\]</div><p>Lag 2 is correlated with the current observation, but it adds no linear predictive information after lag 1 is included.</p></div>
+<p><strong>Practical use:</strong> the ACF is useful for detecting persistence and seasonal patterns; the PACF helps isolate additional linear predictive information at each lag. Under i.i.d. white noise, approximate pointwise 95% bounds are \(\pm1.96/\sqrt T\) for fixed nonzero lags. See <a href="#univariate-models/ts-acf-pacf-selection">Univariate Models — Choosing AR and MA Orders with ACF and PACF</a> for the model-order table and comparative plots.</p>
+
+</div>
+</article>
+<article class="problem topic" id="ts-autocorrelation-tests" data-id="ts-autocorrelation-tests" data-title="Tests for Autocorrelation" data-summary="ACF confidence bands, Ljung–Box, Durbin–Watson and Breusch–Godfrey" data-keywords="Ljung Box portmanteau Q statistic Durbin Watson Breusch Godfrey serial residual diagnostic">
             <header class="problem-header"><div class="problem-heading"><h2>Tests for Autocorrelation</h2></div></header>
             <div class="topic-body">
 <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Test / diagnostic</th><th>Null hypothesis and interpretation</th><th>Advantages / limitations</th></tr></thead><tbody>
@@ -517,7 +538,10 @@
 <p>If autocorrelation remains in fitted residuals, consider adding lagged or seasonal terms, explicitly modeling the errors, or using HAC standard errors if the objective is inference and the required assumptions hold. Failure to reject is not proof of white noise.</p>
 </div>
           </article>
-          <article class="problem topic" id="ts-stationarity" data-id="ts-stationarity" data-title="Stationarity" data-summary="Strict and weak stationarity, white noise, trend stationarity and unit roots" data-keywords="strict strong weak covariance stationary nonstationary random walk ergodicity mean variance unit root">
+          </section>
+<section class="category-page" id="page-stationarity" data-category="stationarity" aria-labelledby="stationarity-title" hidden>
+<div class="page-heading"><h1 id="stationarity-title">Stationarity</h1></div>
+<article class="problem topic" id="ts-stationarity" data-id="ts-stationarity" data-title="Stationarity" data-summary="Strict and weak stationarity, white noise, trend stationarity and unit roots" data-keywords="strict strong weak covariance stationary nonstationary random walk ergodicity mean variance unit root">
             <header class="problem-header"><div class="problem-heading"><h2>Stationarity</h2></div></header>
             <div class="topic-body">
 <p>Stationarity means that relevant statistical properties of a stochastic process do not change when the time origin is shifted.</p>
@@ -529,6 +553,17 @@
 <div class="math-block">\[\begin{aligned}\mathbb E[Y_t]&amp;=\mu,\\\operatorname{Var}(Y_t)&amp;=\sigma^2&lt;\infty,\\\operatorname{Cov}(Y_t,Y_{t-k})&amp;=\gamma(k).\end{aligned}\]</div>
 <p>The mean and variance are constant; covariance depends only on the lag, not on the absolute time. Strict stationarity with finite second moments implies weak stationarity. For a jointly Gaussian process, weak stationarity implies strict stationarity.</p>
 <p>Stationarity does not require independence, zero autocorrelation or constant conditional variance. Stationarity alone also does not guarantee ergodicity (the ability to estimate population quantities from a single long realization).</p>
+<h3>Why do we want stationarity?</h3>
+<div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Reason</th><th>Practical importance</th></tr></thead><tbody>
+<tr><td>Parameter estimation</td><td>Historical observations can estimate stable population parameters under suitable ergodicity conditions.</td></tr>
+<tr><td>Statistical inference</td><td>Many asymptotic results, standard errors and hypothesis tests rely on stationarity together with appropriate dependence conditions.</td></tr>
+<tr><td>Model assumptions</td><td>Standard causal ARMA models describe stationary dynamics.</td></tr>
+<tr><td>Forecasting</td><td>Stable statistical relationships learned from the past are more relevant to future observations.</td></tr>
+<tr><td>Autocorrelation</td><td>Autocovariance and autocorrelation (for positive variance) depend on lag, not absolute time.</td></tr>
+<tr><td>Spurious regression</td><td>Unrelated nonstationary series can produce misleadingly high \(R^2\) and apparently significant coefficients.</td></tr>
+<tr><td>Risk estimation</td><td>Historical estimates of unconditional volatility and covariance are more meaningful when these properties are stable.</td></tr>
+</tbody></table></div>
+<p>Stationarity alone does not guarantee consistent estimation, valid inference or predictable observations; the temporal dependence also matters.</p>
 <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Process</th><th>Properties and practical consequences</th></tr></thead><tbody>
 <tr><td>Stationary</td><td>Stable unconditional moments support estimation, meaningful lag correlations and standard stationary forecasting models under suitable additional assumptions. A stationary series can still be difficult to predict or have conditional volatility.</td></tr>
 <tr><td>Trend-stationary</td><td>\(Y_t=a+bt+u_t\), with stationary \(u_t\). The level is nonstationary for \(b\ne0\), but deviations from the deterministic trend are stationary. Shocks to a short-memory stationary component are temporary. Detrending is appropriate if the trend is correctly specified.</td></tr>
@@ -551,14 +586,42 @@
 <p>For \(k\ge1\),</p>
 <div class="math-block">\[\begin{aligned}\gamma(k)&amp;=\mathbb E[(Y_t-\mu)(Y_{t-k}-\mu)]\\&amp;=\phi\gamma(k-1)+\mathbb E[\varepsilon_t(Y_{t-k}-\mu)]\\&amp;=\phi\gamma(k-1)=\phi^k\gamma(0),\\\rho(k)&amp;=\phi^k.\end{aligned}\]</div></div>
 <p>For \(0&lt;\phi&lt;1\), the ACF decays positively; for \(-1&lt;\phi&lt;0\), it alternates in sign. Both processes revert toward their unconditional mean in the linear forecast.</p>
+
+<h3>Convergence to stationarity from a fixed initial value</h3>
+<p>To see why stable AR(1) dynamics approach stationarity, set \(c=0\), fix \(Y_0\), and assume \(\varepsilon_t\overset{\mathrm{iid}}{\sim}\mathcal N(0,\sigma_\varepsilon^2)\).</p>
+<div class="la-derivation"><h4>Derivation: finite-time variance and the effect of a shock</h4>
+<p>Repeatedly substitute the AR(1) equation:</p>
+<div class="math-block">\[\begin{aligned}Y_t&amp;=\phi Y_{t-1}+\varepsilon_t\\&amp;=\phi^2Y_{t-2}+\phi\varepsilon_{t-1}+\varepsilon_t\\&amp;=\phi^tY_0+\sum_{i=0}^{t-1}\phi^i\varepsilon_{t-i}.\end{aligned}\]</div>
+<p>Since the initial value is fixed and the innovations are independent,</p>
+<div class="math-block">\[\begin{aligned}\mathbb E[Y_t]&amp;=\phi^tY_0,\\\operatorname{Var}(Y_t)&amp;=\sigma_\varepsilon^2\sum_{i=0}^{t-1}\phi^{2i}\\&amp;=\sigma_\varepsilon^2\frac{1-\phi^{2t}}{1-\phi^2},\qquad |\phi|&lt;1.\end{aligned}\]</div>
+<div class="math-block">\[\boxed{\lim_{t\to\infty}\operatorname{Var}(Y_t)=\frac{\sigma_\varepsilon^2}{1-\phi^2}}\]</div>
+<p>A unit shock changes the value \(h\) periods later by \(\phi^h\). For \(|\phi|&lt;1\), this effect and the influence of the initial value disappear. With stationary initialization the process is stationary from the start; with a fixed initial value its distribution approaches the stationary distribution.</p></div>
 <h3>Random walk (unit root)</h3>
 <p>Set \(c=0\), \(\phi=1\), and assume a fixed initial value \(Y_0\). Then</p>
 <div class="math-block">\[Y_t=Y_0+\sum_{i=1}^{t}\varepsilon_i,\qquad \mathbb E[Y_t]=Y_0,\qquad \operatorname{Var}(Y_t)=t\sigma_\varepsilon^2.\]</div>
-<p>The variance grows with time, so the process is nonstationary even though its mean is constant. Its first difference \(\Delta Y_t=Y_t-Y_{t-1}=\varepsilon_t\) is weakly stationary white noise.</p>
+<p>The variance grows with time, so the process is nonstationary even though its mean is constant. A unit shock has a permanent effect because \(\phi^h=1\) at every horizon. Its first difference \(\Delta Y_t=Y_t-Y_{t-1}=\varepsilon_t\) is weakly stationary white noise.</p><figure class="train-figure" style="width:min(100%,760px)"><svg viewBox="0 0 760 330" role="img" aria-label="AR(1) shock response and variance for four autoregressive coefficients" xmlns="http://www.w3.org/2000/svg"><rect width="760" height="330" rx="8" fill="white"/><g font-family="Arial,sans-serif" font-size="12" fill="#536372"><text x="202.0" y="48" font-size="15" font-weight="600" text-anchor="middle">Response to a unit shock</text><path d="M56 275.0 H348" stroke="#e1e7eb"/><text x="47" y="279.0" text-anchor="end">0</text><path d="M56 223.0 H348" stroke="#e1e7eb"/><text x="47" y="227.0" text-anchor="end">0.25</text><path d="M56 171.0 H348" stroke="#e1e7eb"/><text x="47" y="175.0" text-anchor="end">0.5</text><path d="M56 119.0 H348" stroke="#e1e7eb"/><text x="47" y="123.0" text-anchor="end">0.75</text><path d="M56 67.0 H348" stroke="#e1e7eb"/><text x="47" y="71.0" text-anchor="end">1</text><text x="56.0" y="292" text-anchor="middle">0</text><text x="129.0" y="292" text-anchor="middle">10</text><text x="202.0" y="292" text-anchor="middle">20</text><text x="275.0" y="292" text-anchor="middle">30</text><text x="348.0" y="292" text-anchor="middle">40</text><path d="M56 67 V275 H348" stroke="#758594" fill="none"/><text x="202.0" y="311" text-anchor="middle">Horizon h</text><path d="M56.00 67.00 L63.30 171.00 L70.60 223.00 L77.90 249.00 L85.20 262.00 L92.50 268.50 L99.80 271.75 L107.10 273.38 L114.40 274.19 L121.70 274.59 L129.00 274.80 L136.30 274.90 L143.60 274.95 L150.90 274.97 L158.20 274.99 L165.50 274.99 L172.80 275.00 L180.10 275.00 L187.40 275.00 L194.70 275.00 L202.00 275.00 L209.30 275.00 L216.60 275.00 L223.90 275.00 L231.20 275.00 L238.50 275.00 L245.80 275.00 L253.10 275.00 L260.40 275.00 L267.70 275.00 L275.00 275.00 L282.30 275.00 L289.60 275.00 L296.90 275.00 L304.20 275.00 L311.50 275.00 L318.80 275.00 L326.10 275.00 L333.40 275.00 L340.70 275.00 L348.00 275.00" fill="none" stroke="#315e91" stroke-width="2.3" stroke-linejoin="round"/><path d="M56.00 67.00 L63.30 108.60 L70.60 141.88 L77.90 168.50 L85.20 189.80 L92.50 206.84 L99.80 220.47 L107.10 231.38 L114.40 240.10 L121.70 247.08 L129.00 252.67 L136.30 257.13 L143.60 260.71 L150.90 263.57 L158.20 265.85 L165.50 267.68 L172.80 269.15 L180.10 270.32 L187.40 271.25 L194.70 272.00 L202.00 272.60 L209.30 273.08 L216.60 273.47 L223.90 273.77 L231.20 274.02 L238.50 274.21 L245.80 274.37 L253.10 274.50 L260.40 274.60 L267.70 274.68 L275.00 274.74 L282.30 274.79 L289.60 274.84 L296.90 274.87 L304.20 274.89 L311.50 274.92 L318.80 274.93 L326.10 274.95 L333.40 274.96 L340.70 274.97 L348.00 274.97" fill="none" stroke="#39856c" stroke-width="2.3" stroke-linejoin="round"/><path d="M56.00 67.00 L63.30 77.40 L70.60 87.28 L77.90 96.67 L85.20 105.58 L92.50 114.05 L99.80 122.10 L107.10 129.75 L114.40 137.01 L121.70 143.91 L129.00 150.46 L136.30 156.69 L143.60 162.61 L150.90 168.22 L158.20 173.56 L165.50 178.64 L172.80 183.45 L180.10 188.03 L187.40 192.38 L194.70 196.51 L202.00 200.43 L209.30 204.16 L216.60 207.71 L223.90 211.07 L231.20 214.27 L238.50 217.30 L245.80 220.19 L253.10 222.93 L260.40 225.53 L267.70 228.01 L275.00 230.36 L282.30 232.59 L289.60 234.71 L296.90 236.72 L304.20 238.64 L311.50 240.45 L318.80 242.18 L326.10 243.82 L333.40 245.38 L340.70 246.86 L348.00 248.27" fill="none" stroke="#b98042" stroke-width="2.3" stroke-linejoin="round"/><path d="M56.00 67.00 L63.30 67.00 L70.60 67.00 L77.90 67.00 L85.20 67.00 L92.50 67.00 L99.80 67.00 L107.10 67.00 L114.40 67.00 L121.70 67.00 L129.00 67.00 L136.30 67.00 L143.60 67.00 L150.90 67.00 L158.20 67.00 L165.50 67.00 L172.80 67.00 L180.10 67.00 L187.40 67.00 L194.70 67.00 L202.00 67.00 L209.30 67.00 L216.60 67.00 L223.90 67.00 L231.20 67.00 L238.50 67.00 L245.80 67.00 L253.10 67.00 L260.40 67.00 L267.70 67.00 L275.00 67.00 L282.30 67.00 L289.60 67.00 L296.90 67.00 L304.20 67.00 L311.50 67.00 L318.80 67.00 L326.10 67.00 L333.40 67.00 L340.70 67.00 L348.00 67.00" fill="none" stroke="#b45a50" stroke-width="2.3" stroke-linejoin="round"/><text x="573.0" y="48" font-size="15" font-weight="600" text-anchor="middle">Variance with fixed initial value</text><path d="M427 275.0 H719" stroke="#e1e7eb"/><text x="418" y="279.0" text-anchor="end">0</text><path d="M427 223.0 H719" stroke="#e1e7eb"/><text x="418" y="227.0" text-anchor="end">10</text><path d="M427 171.0 H719" stroke="#e1e7eb"/><text x="418" y="175.0" text-anchor="end">20</text><path d="M427 119.0 H719" stroke="#e1e7eb"/><text x="418" y="123.0" text-anchor="end">30</text><path d="M427 67.0 H719" stroke="#e1e7eb"/><text x="418" y="71.0" text-anchor="end">40</text><text x="427.0" y="292" text-anchor="middle">0</text><text x="500.0" y="292" text-anchor="middle">10</text><text x="573.0" y="292" text-anchor="middle">20</text><text x="646.0" y="292" text-anchor="middle">30</text><text x="719.0" y="292" text-anchor="middle">40</text><path d="M427 67 V275 H719" stroke="#758594" fill="none"/><text x="573.0" y="311" text-anchor="middle">Time t</text><path d="M427.00 275.00 L434.30 269.80 L441.60 268.50 L448.90 268.18 L456.20 268.09 L463.50 268.07 L470.80 268.07 L478.10 268.07 L485.40 268.07 L492.70 268.07 L500.00 268.07 L507.30 268.07 L514.60 268.07 L521.90 268.07 L529.20 268.07 L536.50 268.07 L543.80 268.07 L551.10 268.07 L558.40 268.07 L565.70 268.07 L573.00 268.07 L580.30 268.07 L587.60 268.07 L594.90 268.07 L602.20 268.07 L609.50 268.07 L616.80 268.07 L624.10 268.07 L631.40 268.07 L638.70 268.07 L646.00 268.07 L653.30 268.07 L660.60 268.07 L667.90 268.07 L675.20 268.07 L682.50 268.07 L689.80 268.07 L697.10 268.07 L704.40 268.07 L711.70 268.07 L719.00 268.07" fill="none" stroke="#315e91" stroke-width="2.3" stroke-linejoin="round"/><path d="M427.00 275.00 L434.30 269.80 L441.60 266.47 L448.90 264.34 L456.20 262.98 L463.50 262.11 L470.80 261.55 L478.10 261.19 L485.40 260.96 L492.70 260.82 L500.00 260.72 L507.30 260.66 L514.60 260.62 L521.90 260.60 L529.20 260.58 L536.50 260.57 L543.80 260.57 L551.10 260.56 L558.40 260.56 L565.70 260.56 L573.00 260.56 L580.30 260.56 L587.60 260.56 L594.90 260.56 L602.20 260.56 L609.50 260.56 L616.80 260.56 L624.10 260.56 L631.40 260.56 L638.70 260.56 L646.00 260.56 L653.30 260.56 L660.60 260.56 L667.90 260.56 L675.20 260.56 L682.50 260.56 L689.80 260.56 L697.10 260.56 L704.40 260.56 L711.70 260.56 L719.00 260.56" fill="none" stroke="#39856c" stroke-width="2.3" stroke-linejoin="round"/><path d="M427.00 275.00 L434.30 269.80 L441.60 265.11 L448.90 260.87 L456.20 257.05 L463.50 253.60 L470.80 250.49 L478.10 247.68 L485.40 245.14 L492.70 242.85 L500.00 240.79 L507.30 238.92 L514.60 237.24 L521.90 235.72 L529.20 234.35 L536.50 233.11 L543.80 232.00 L551.10 230.99 L558.40 230.08 L565.70 229.26 L573.00 228.52 L580.30 227.85 L587.60 227.25 L594.90 226.70 L602.20 226.21 L609.50 225.77 L616.80 225.37 L624.10 225.01 L631.40 224.68 L638.70 224.39 L646.00 224.12 L653.30 223.88 L660.60 223.67 L667.90 223.47 L675.20 223.30 L682.50 223.14 L689.80 222.99 L697.10 222.86 L704.40 222.75 L711.70 222.64 L719.00 222.55" fill="none" stroke="#b98042" stroke-width="2.3" stroke-linejoin="round"/><path d="M427.00 275.00 L434.30 269.80 L441.60 264.60 L448.90 259.40 L456.20 254.20 L463.50 249.00 L470.80 243.80 L478.10 238.60 L485.40 233.40 L492.70 228.20 L500.00 223.00 L507.30 217.80 L514.60 212.60 L521.90 207.40 L529.20 202.20 L536.50 197.00 L543.80 191.80 L551.10 186.60 L558.40 181.40 L565.70 176.20 L573.00 171.00 L580.30 165.80 L587.60 160.60 L594.90 155.40 L602.20 150.20 L609.50 145.00 L616.80 139.80 L624.10 134.60 L631.40 129.40 L638.70 124.20 L646.00 119.00 L653.30 113.80 L660.60 108.60 L667.90 103.40 L675.20 98.20 L682.50 93.00 L689.80 87.80 L697.10 82.60 L704.40 77.40 L711.70 72.20 L719.00 67.00" fill="none" stroke="#b45a50" stroke-width="2.3" stroke-linejoin="round"/><path d="M185 18 H207" stroke="#315e91" stroke-width="2.5"/><text x="213" y="22">φ = 0.5</text><path d="M290 18 H312" stroke="#39856c" stroke-width="2.5"/><text x="318" y="22">φ = 0.8</text><path d="M395 18 H417" stroke="#b98042" stroke-width="2.5"/><text x="423" y="22">φ = 0.95</text><path d="M500 18 H522" stroke="#b45a50" stroke-width="2.5"/><text x="528" y="22">φ = 1</text></g></svg><figcaption>Exact AR(1) shock responses \(\phi^h\) and finite-time variances with \(\sigma_\varepsilon^2=1\). Stable processes have decaying shocks and converging variance; a random walk has permanent shocks and linearly growing variance.</figcaption></figure>
 <figure class="diag-plot"><svg viewBox="0 0 760 350" role="img" aria-label="Simulated stationary AR(1) and random walk, with theoretical AR(1) autocorrelation and random walk sample autocorrelation" xmlns="http://www.w3.org/2000/svg"><rect x=".5" y=".5" width="759" height="349" rx="8" fill="white" stroke="#d3e4f5"/><g font-family="Arial,sans-serif" font-size="12" fill="#536372"><text x="207.5" y="22" text-anchor="middle" font-weight="600">Stationary AR(1), φ = 0.7</text><path d="M50 35 V147 H365" stroke="#9baab6" fill="none"/><line x1="50" x2="365" y1="87.8" y2="87.8" stroke="#dce4e9" stroke-dasharray="4 3"/><text x="43" y="91.8" text-anchor="end">0</text><text x="207.5" y="166" text-anchor="middle">Time</text><polyline points="50.0,109.9 52.6,119.3 55.3,98.3 57.9,80.7 60.6,112.9 63.2,125.5 65.9,112.2 68.5,109.8 71.2,103.4 73.8,111.9 76.5,91.1 79.1,78.1 81.8,80.0 84.4,65.0 87.1,64.6 89.7,84.8 92.4,80.0 95.0,97.2 97.6,80.8 100.3,83.7 102.9,87.8 105.6,98.3 108.2,76.3 110.9,82.1 113.5,90.4 116.2,95.1 118.8,84.7 121.5,80.0 124.1,76.0 126.8,72.9 129.4,44.3 132.1,63.6 134.7,78.8 137.4,94.1 140.0,82.7 142.6,66.8 145.3,74.9 147.9,91.7 150.6,103.3 153.2,88.6 155.9,76.9 158.5,71.8 161.2,86.9 163.8,83.6 166.5,83.0 169.1,81.1 171.8,69.7 174.4,71.7 177.1,66.0 179.7,71.5 182.4,72.0 185.0,67.0 187.6,95.7 190.3,98.3 192.9,102.4 195.6,107.9 198.2,106.1 200.9,77.6 203.5,94.0 206.2,77.2 208.8,106.3 211.5,106.0 214.1,98.0 216.8,85.9 219.4,75.5 222.1,67.0 224.7,78.6 227.4,88.5 230.0,75.1 232.6,81.8 235.3,103.3 237.9,116.1 240.6,121.8 243.2,104.0 245.9,96.9 248.5,83.5 251.2,91.4 253.8,87.9 256.5,78.2 259.1,85.9 261.8,79.4 264.4,92.1 267.1,96.4 269.7,99.7 272.4,114.6 275.0,99.1 277.6,102.9 280.3,98.2 282.9,87.7 285.6,80.8 288.2,72.7 290.9,78.7 293.5,88.0 296.2,89.2 298.8,114.8 301.5,129.0 304.1,137.1 306.8,137.7 309.4,116.5 312.1,121.9 314.7,117.5 317.4,88.6 320.0,93.8 322.6,80.7 325.3,97.2 327.9,97.6 330.6,109.3 333.2,108.1 335.9,89.0 338.5,115.3 341.2,100.4 343.8,92.9 346.5,100.6 349.1,119.0 351.8,108.6 354.4,110.5 357.1,100.1 359.7,96.1 362.4,68.9 365.0,78.3" fill="none" stroke="#315e91" stroke-width="1.7" stroke-linejoin="round"/><text x="207.5" y="192" text-anchor="middle" font-weight="600">Theoretical ACF</text><path d="M50 204 V310 H365" stroke="#9baab6" fill="none"/><line x1="50" x2="365" y1="257.0" y2="257.0" stroke="#9baab6"/><line x1="55.0" x2="55.0" y1="257.0" y2="204.0" stroke="#315e91" stroke-width="2"/><circle cx="55.0" cy="204.0" r="2" fill="#315e91"/><line x1="70.2" x2="70.2" y1="257.0" y2="219.9" stroke="#315e91" stroke-width="2"/><circle cx="70.2" cy="219.9" r="2" fill="#315e91"/><line x1="85.5" x2="85.5" y1="257.0" y2="231.0" stroke="#315e91" stroke-width="2"/><circle cx="85.5" cy="231.0" r="2" fill="#315e91"/><line x1="100.8" x2="100.8" y1="257.0" y2="238.8" stroke="#315e91" stroke-width="2"/><circle cx="100.8" cy="238.8" r="2" fill="#315e91"/><line x1="116.0" x2="116.0" y1="257.0" y2="244.3" stroke="#315e91" stroke-width="2"/><circle cx="116.0" cy="244.3" r="2" fill="#315e91"/><line x1="131.2" x2="131.2" y1="257.0" y2="248.1" stroke="#315e91" stroke-width="2"/><circle cx="131.2" cy="248.1" r="2" fill="#315e91"/><line x1="146.5" x2="146.5" y1="257.0" y2="250.8" stroke="#315e91" stroke-width="2"/><circle cx="146.5" cy="250.8" r="2" fill="#315e91"/><line x1="161.8" x2="161.8" y1="257.0" y2="252.6" stroke="#315e91" stroke-width="2"/><circle cx="161.8" cy="252.6" r="2" fill="#315e91"/><line x1="177.0" x2="177.0" y1="257.0" y2="253.9" stroke="#315e91" stroke-width="2"/><circle cx="177.0" cy="253.9" r="2" fill="#315e91"/><line x1="192.2" x2="192.2" y1="257.0" y2="254.9" stroke="#315e91" stroke-width="2"/><circle cx="192.2" cy="254.9" r="2" fill="#315e91"/><line x1="207.5" x2="207.5" y1="257.0" y2="255.5" stroke="#315e91" stroke-width="2"/><circle cx="207.5" cy="255.5" r="2" fill="#315e91"/><line x1="222.8" x2="222.8" y1="257.0" y2="256.0" stroke="#315e91" stroke-width="2"/><circle cx="222.8" cy="256.0" r="2" fill="#315e91"/><line x1="238.0" x2="238.0" y1="257.0" y2="256.3" stroke="#315e91" stroke-width="2"/><circle cx="238.0" cy="256.3" r="2" fill="#315e91"/><line x1="253.2" x2="253.2" y1="257.0" y2="256.5" stroke="#315e91" stroke-width="2"/><circle cx="253.2" cy="256.5" r="2" fill="#315e91"/><line x1="268.5" x2="268.5" y1="257.0" y2="256.6" stroke="#315e91" stroke-width="2"/><circle cx="268.5" cy="256.6" r="2" fill="#315e91"/><line x1="283.8" x2="283.8" y1="257.0" y2="256.7" stroke="#315e91" stroke-width="2"/><circle cx="283.8" cy="256.7" r="2" fill="#315e91"/><line x1="299.0" x2="299.0" y1="257.0" y2="256.8" stroke="#315e91" stroke-width="2"/><circle cx="299.0" cy="256.8" r="2" fill="#315e91"/><line x1="314.2" x2="314.2" y1="257.0" y2="256.9" stroke="#315e91" stroke-width="2"/><circle cx="314.2" cy="256.9" r="2" fill="#315e91"/><line x1="329.5" x2="329.5" y1="257.0" y2="256.9" stroke="#315e91" stroke-width="2"/><circle cx="329.5" cy="256.9" r="2" fill="#315e91"/><line x1="344.8" x2="344.8" y1="257.0" y2="256.9" stroke="#315e91" stroke-width="2"/><circle cx="344.8" cy="256.9" r="2" fill="#315e91"/><line x1="360.0" x2="360.0" y1="257.0" y2="257.0" stroke="#315e91" stroke-width="2"/><circle cx="360.0" cy="257.0" r="2" fill="#315e91"/><text x="42" y="314.0" text-anchor="end">-1</text><text x="42" y="261.0" text-anchor="end">0</text><text x="42" y="208.0" text-anchor="end">1</text><text x="55.0" y="326" text-anchor="middle">0</text><text x="131.25" y="326" text-anchor="middle">5</text><text x="207.5" y="326" text-anchor="middle">10</text><text x="283.75" y="326" text-anchor="middle">15</text><text x="360.0" y="326" text-anchor="middle">20</text><text x="207.5" y="342" text-anchor="middle">Lag</text><text x="582.5" y="22" text-anchor="middle" font-weight="600">Random walk</text><path d="M425 35 V147 H740" stroke="#9baab6" fill="none"/><line x1="425" x2="740" y1="80.0" y2="80.0" stroke="#dce4e9" stroke-dasharray="4 3"/><text x="418" y="84.0" text-anchor="end">0</text><text x="582.5" y="166" text-anchor="middle">Time</text><polyline points="425.0,78.0 427.6,84.8 430.3,79.9 432.9,73.8 435.6,86.5 438.2,94.9 440.9,94.1 443.5,96.2 446.2,96.3 448.8,101.8 451.5,96.1 454.1,91.0 456.8,90.6 459.4,83.3 462.1,80.2 464.7,85.8 467.4,83.4 470.0,89.7 472.6,84.0 475.3,84.3 477.9,85.5 480.6,89.9 483.2,82.0 485.9,83.0 488.5,85.7 491.2,88.0 493.8,84.6 496.5,82.2 499.1,79.5 501.8,76.7 504.4,62.8 507.1,65.4 509.7,68.8 512.4,74.0 515.0,70.0 517.6,62.7 520.3,63.4 522.9,68.9 525.6,74.3 528.2,70.0 530.9,65.2 533.5,61.7 536.2,66.0 538.8,64.5 541.5,63.7 544.1,62.3 546.8,56.6 549.4,55.2 552.1,50.8 554.7,50.3 557.4,48.4 560.0,44.3 562.6,53.8 565.3,55.9 567.9,59.0 570.6,63.1 573.2,64.9 575.9,55.2 578.5,60.8 581.2,54.5 583.8,65.5 586.5,67.6 589.1,66.6 591.8,62.8 594.4,58.1 597.1,53.0 599.7,55.2 602.4,58.3 605.0,52.7 607.6,53.9 610.3,62.2 612.9,69.6 615.6,75.6 618.2,72.3 620.9,71.4 623.5,66.9 626.2,69.7 628.8,68.7 631.5,64.6 634.1,66.6 636.8,63.6 639.4,67.9 642.1,70.3 644.7,72.8 647.4,80.6 650.0,77.4 652.6,80.5 655.3,80.4 657.9,77.2 660.6,74.3 663.2,70.0 665.9,70.6 668.5,73.4 671.2,73.9 673.8,84.9 676.5,94.3 679.1,102.9 681.8,109.4 684.4,106.8 687.1,112.7 689.7,115.2 692.4,106.7 695.0,109.0 697.6,104.2 700.3,110.3 702.9,111.6 705.6,117.8 708.2,120.0 710.9,114.6 713.5,125.8 716.2,123.0 718.8,121.4 721.5,125.3 724.1,134.7 726.8,134.2 729.4,137.7 732.1,136.2 734.7,136.0 737.4,125.6 740.0,127.1" fill="none" stroke="#b56642" stroke-width="1.7" stroke-linejoin="round"/><text x="582.5" y="192" text-anchor="middle" font-weight="600">Sample ACF (nonstationary levels)</text><path d="M425 204 V310 H740" stroke="#9baab6" fill="none"/><line x1="425" x2="740" y1="257.0" y2="257.0" stroke="#9baab6"/><line x1="430.0" x2="430.0" y1="257.0" y2="204.0" stroke="#b56642" stroke-width="2"/><circle cx="430.0" cy="204.0" r="2" fill="#b56642"/><line x1="445.2" x2="445.2" y1="257.0" y2="206.2" stroke="#b56642" stroke-width="2"/><circle cx="445.2" cy="206.2" r="2" fill="#b56642"/><line x1="460.5" x2="460.5" y1="257.0" y2="208.5" stroke="#b56642" stroke-width="2"/><circle cx="460.5" cy="208.5" r="2" fill="#b56642"/><line x1="475.8" x2="475.8" y1="257.0" y2="211.2" stroke="#b56642" stroke-width="2"/><circle cx="475.8" cy="211.2" r="2" fill="#b56642"/><line x1="491.0" x2="491.0" y1="257.0" y2="213.8" stroke="#b56642" stroke-width="2"/><circle cx="491.0" cy="213.8" r="2" fill="#b56642"/><line x1="506.2" x2="506.2" y1="257.0" y2="216.5" stroke="#b56642" stroke-width="2"/><circle cx="506.2" cy="216.5" r="2" fill="#b56642"/><line x1="521.5" x2="521.5" y1="257.0" y2="219.0" stroke="#b56642" stroke-width="2"/><circle cx="521.5" cy="219.0" r="2" fill="#b56642"/><line x1="536.8" x2="536.8" y1="257.0" y2="221.2" stroke="#b56642" stroke-width="2"/><circle cx="536.8" cy="221.2" r="2" fill="#b56642"/><line x1="552.0" x2="552.0" y1="257.0" y2="222.8" stroke="#b56642" stroke-width="2"/><circle cx="552.0" cy="222.8" r="2" fill="#b56642"/><line x1="567.2" x2="567.2" y1="257.0" y2="224.2" stroke="#b56642" stroke-width="2"/><circle cx="567.2" cy="224.2" r="2" fill="#b56642"/><line x1="582.5" x2="582.5" y1="257.0" y2="225.4" stroke="#b56642" stroke-width="2"/><circle cx="582.5" cy="225.4" r="2" fill="#b56642"/><line x1="597.8" x2="597.8" y1="257.0" y2="227.1" stroke="#b56642" stroke-width="2"/><circle cx="597.8" cy="227.1" r="2" fill="#b56642"/><line x1="613.0" x2="613.0" y1="257.0" y2="228.7" stroke="#b56642" stroke-width="2"/><circle cx="613.0" cy="228.7" r="2" fill="#b56642"/><line x1="628.2" x2="628.2" y1="257.0" y2="230.7" stroke="#b56642" stroke-width="2"/><circle cx="628.2" cy="230.7" r="2" fill="#b56642"/><line x1="643.5" x2="643.5" y1="257.0" y2="232.7" stroke="#b56642" stroke-width="2"/><circle cx="643.5" cy="232.7" r="2" fill="#b56642"/><line x1="658.8" x2="658.8" y1="257.0" y2="234.5" stroke="#b56642" stroke-width="2"/><circle cx="658.8" cy="234.5" r="2" fill="#b56642"/><line x1="674.0" x2="674.0" y1="257.0" y2="236.3" stroke="#b56642" stroke-width="2"/><circle cx="674.0" cy="236.3" r="2" fill="#b56642"/><line x1="689.2" x2="689.2" y1="257.0" y2="238.2" stroke="#b56642" stroke-width="2"/><circle cx="689.2" cy="238.2" r="2" fill="#b56642"/><line x1="704.5" x2="704.5" y1="257.0" y2="240.6" stroke="#b56642" stroke-width="2"/><circle cx="704.5" cy="240.6" r="2" fill="#b56642"/><line x1="719.8" x2="719.8" y1="257.0" y2="243.1" stroke="#b56642" stroke-width="2"/><circle cx="719.8" cy="243.1" r="2" fill="#b56642"/><line x1="735.0" x2="735.0" y1="257.0" y2="245.7" stroke="#b56642" stroke-width="2"/><circle cx="735.0" cy="245.7" r="2" fill="#b56642"/><text x="417" y="314.0" text-anchor="end">-1</text><text x="417" y="261.0" text-anchor="end">0</text><text x="417" y="208.0" text-anchor="end">1</text><text x="430.0" y="326" text-anchor="middle">0</text><text x="506.25" y="326" text-anchor="middle">5</text><text x="582.5" y="326" text-anchor="middle">10</text><text x="658.75" y="326" text-anchor="middle">15</text><text x="735.0" y="326" text-anchor="middle">20</text><text x="582.5" y="342" text-anchor="middle">Lag</text></g></svg><figcaption>Illustrative simulated paths. A stationary AR(1) has a geometrically decaying population ACF; the random walk sample ACF often remains high over many lags. The latter is not a stationary population ACF.</figcaption></figure>
 </div>
           </article>
-          <article class="problem topic" id="ts-stationarity-tests" data-id="ts-stationarity-tests" data-title="Tests for Stationarity" data-summary="ADF null hypothesis, regression equation and interpretation" data-keywords="Augmented Dickey Fuller ADF unit root p value">
+          <article class="problem topic" id="ts-unit-root-nonstationarity" data-id="ts-unit-root-nonstationarity" data-title="Unit Roots and Other Sources of Nonstationarity" data-summary="Unit roots are one source of nonstationarity, not its definition" data-keywords="unit root explosive AR deterministic trend changing variance structural breaks ADF">
+<header class="problem-header"><div class="problem-heading"><h2>Unit Roots and Other Sources of Nonstationarity</h2></div></header>
+<div class="topic-body">
+
+<p><strong>A unit root implies nonstationarity in the usual causal, nondegenerate integrated process, but nonstationarity does not necessarily imply a unit root.</strong> Unit roots are particularly important in financial time series because shocks accumulate permanently.</p>
+<p>For the AR(1) polynomial \(1-\phi z\), the root is \(z=1/\phi\) when \(\phi\ne0\). The case \(\phi=1\) gives a root at \(z=1\); a stable causal AR(1) has \(|\phi|&lt;1\), so its root lies outside the unit circle.</p>
+<div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Process (nondegenerate i.i.d. zero-mean innovations)</th><th>Stationary?</th><th>Unit root?</th></tr></thead><tbody>
+<tr><td>\(Y_t=0.8Y_{t-1}+\varepsilon_t\)</td><td>Yes, with stationary initialization</td><td>No</td></tr>
+<tr><td>\(Y_t=Y_{t-1}+\varepsilon_t\)</td><td>No</td><td>Yes</td></tr>
+<tr><td>\(Y_t=1.2Y_{t-1}+\varepsilon_t\)</td><td>No, with ordinary causal initialization (explosive)</td><td>No</td></tr>
+<tr><td>\(Y_t=2t+\varepsilon_t\)</td><td>No, deterministic trend in the mean</td><td>No</td></tr>
+<tr><td>\(Y_t=t\varepsilon_t\)</td><td>No, changing unconditional variance</td><td>No</td></tr>
+<tr><td>Process with structural breaks</td><td>Generally no across regimes</td><td>Not necessarily</td></tr>
+</tbody></table></div>
+<p>Rejecting the null of an ADF test provides evidence against the tested unit root, but does not establish every property of stationarity. Inspect the time series for other sources of nonstationarity as well.</p>
+
+</div>
+</article>
+<article class="problem topic" id="ts-stationarity-tests" data-id="ts-stationarity-tests" data-title="Tests for Stationarity" data-summary="ADF null hypothesis, regression equation and interpretation" data-keywords="Augmented Dickey Fuller ADF unit root p value">
             <header class="problem-header"><div class="problem-heading"><h2>Tests for Stationarity</h2></div></header>
             <div class="topic-body">
 <p>Inspect the time-series plot, rolling mean and rolling variance, and the ACF. A slowly decaying ACF can indicate a unit root or strong persistence, but visual diagnostics are not definitive.</p>
@@ -582,9 +645,14 @@
 <tr><td>Unit root</td><td>First difference: \(\Delta Y_t=Y_t-Y_{t-1}\).</td><td>Often removes stochastic trend; loses level information and can induce artificial autocorrelation if over-differenced.</td></tr>
 <tr><td>Seasonal unit root</td><td>Seasonal difference: \(\Delta_sY_t=Y_t-Y_{t-s}\).</td><td>Can remove persistent seasonal structure; loses the first \(s\) observations and may over-difference deterministic seasonality.</td></tr>
 <tr><td>Fluctuations proportional to level</td><td>Log transform for positive data: \(Z_t=\log Y_t\).</td><td>Can stabilize scale and turn multiplicative relationships into additive ones; does not itself guarantee stationarity.</td></tr>
+<tr><td>Deterministic seasonality</td><td>Seasonal adjustment, calendar indicators or periodic terms.</td><td>Removes recurring patterns without automatically differencing the series.</td></tr>
+<tr><td>Changing unconditional variance</td><td>Transform or rescale the series; consider regime-specific variance models.</td><td>Distinguish changing unconditional variance from conditional volatility clustering, which can occur in stationary processes. See <a href="#volatility-models/ts-volatility">Volatility Models</a>.</td></tr>
+<tr><td>Structural breaks</td><td>Regime-specific models, rolling estimation or retraining.</td><td>Adapt to changing parameters; see <a href="#backtesting/ts-structural-breaks">Structural Breaks and Regime Changes</a>.</td></tr>
+<tr><td>Cointegrated series</td><td>Error correction models.</td><td>Preserve long-run equilibrium information while modelling short-run stationary differences.</td></tr>
 <tr><td>Positive asset prices</td><td>Log return: \(r_t=\log(P_t/P_{t-1})\); simple return: \(R_t=P_t/P_{t-1}-1\).</td><td>Removes price scale and often reduces trends; returns may retain volatility clustering or regime changes.</td></tr>
 </tbody></table></div>
 <p>For trend and seasonal extraction, see <a href="#definition-decomposition/ts-classical-decomposition">Definition and Decomposition — Classical Seasonal Decomposition</a>. Fit transformations using only information available at the prediction date to avoid look-ahead bias.</p>
+<h3>Financial intuition</h3><p>Stock price levels are often modelled as nonstationary, while returns are frequently treated as approximately stationary. Taking log differences removes a stochastic trend when log prices are integrated of order one:</p><div class="math-block">\[r_t=\log P_t-\log P_{t-1}=\Delta\log P_t.\]</div><p>This is why quantitative researchers often model returns rather than raw prices. Cointegration is an important exception when the relationship between price levels contains information.</p>
 <h3>Spurious correlation and cointegration</h3>
 <p>Two unrelated nonstationary series can exhibit high sample correlation and apparently significant regression coefficients simply because of persistent movements. For two integrated-of-order-one series, differencing each is often appropriate, but can discard a genuine long-run relationship.</p>
 <p>A series is integrated of order one, denoted by \(I(1)\), if it is nonstationary in levels but its first difference is stationary (\(I(0)\)). Two \(I(1)\) series are <strong>cointegrated</strong> if there exist constants \(\alpha\) and \(\beta\ne0\) such that their spread is stationary:</p>
@@ -635,7 +703,7 @@
               <p>Set \(X_t=Y_t-\mu\), multiply the centered model by \(X_{t-k}\), and take expectations for \(k\geq1\):</p>
               <div class="math-block">\[\begin{aligned}\gamma(k)&amp;=\sum_{j=1}^p\phi_j\mathbb E[X_{t-j}X_{t-k}]+\mathbb E[\varepsilon_tX_{t-k}]\\&amp;=\sum_{j=1}^p\phi_j\gamma(k-j),\\\rho(k)&amp;=\sum_{j=1}^p\phi_j\rho(k-j).\end{aligned}\]</div>
               <p>Use \(\rho(0)=1\) and \(\rho(-k)=\rho(k)\). These are the Yule–Walker relations for positive lags. At lag zero, \(\gamma(0)=\sum_{j=1}^p\phi_j\gamma(j)+\sigma_\varepsilon^2\).</p></div>
-              <p>For the AR(1) mean, variance and ACF \(\rho(k)=\phi^{|k|}\), see the derivations in <a href="#correlation-stationarity/ts-stationary-examples">Correlation and Stationarity — AR(1) and Random Walk</a>.</p>
+              <p>For the AR(1) mean, variance and ACF \(\rho(k)=\phi^{|k|}\), see the derivations in <a href="#stationarity/ts-stationary-examples">Stationarity — AR(1) and Random Walk</a>.</p>
               <h3>Estimation and forecasting</h3>
               <p>Fit the model by OLS on the lagged observations (conditional on the initial values), Yule–Walker equations or maximum likelihood. OLS and conditional Gaussian MLE give the same coefficient estimates for an unrestricted AR with common innovation variance. Finite-sample coefficient estimates need not be unbiased; the fitted roots should be checked for stability.</p>
               <div class="math-block">\[\widehat Y_{T+1\mid T}=\widehat c+\sum_{j=1}^p\widehat\phi_jY_{T+1-j}.\]</div>
@@ -653,7 +721,7 @@
               <h3>Diagnose the fitted model with Ljung–Box</h3>
               <p>Compute the one-step-ahead residuals:</p>
               <div class="math-block">\[e_t=Y_t-\widehat Y_{t\mid t-1}=Y_t-\widehat c-\sum_{j=1}^p\widehat\phi_jY_{t-j}.\]</div>
-              <p>Inspect the residual ACF and test whether the first \(m\) residual autocorrelations are jointly zero. Using the <a href="#correlation-stationarity/ts-autocorrelation-tests">Ljung–Box statistic</a>, for a fitted AR(\(p\)):</p>
+              <p>Inspect the residual ACF and test whether the first \(m\) residual autocorrelations are jointly zero. Using the <a href="#correlation/ts-autocorrelation-tests">Ljung–Box statistic</a>, for a fitted AR(\(p\)):</p>
               <div class="math-block">\[Q=n(n+2)\sum_{k=1}^{m}\frac{\widehat\rho_e(k)^2}{n-k}\ \overset{\mathrm{approx.}}{\sim}\ \chi^2_{m-p},\qquad m&gt;p.\]</div>
               <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Result</th><th>Interpretation / next step</th></tr></thead><tbody>
               <tr><td>p-value below the significance level (e.g. 0.05)</td><td>Reject the null of zero residual autocorrelation through lag \(m\). Inspect the remaining ACF structure; reconsider the AR order, MA terms, seasonality or other missing dynamics.</td></tr>
@@ -719,9 +787,7 @@
           <article class="problem topic" id="ts-acf-pacf-selection" data-id="ts-acf-pacf-selection" data-title="Choosing AR and MA Orders with ACF and PACF" data-summary="Practical identification of AR, MA and ARMA orders using sample and theoretical correlation plots" data-keywords="PACF partial autocorrelation ACF cutoff lag order p q model identification AR2 MA2 ARMA selection">
             <header class="problem-header"><div class="problem-heading"><h2>Choosing AR and MA Orders with ACF and PACF</h2></div></header>
             <div class="topic-body">
-              <p>After making the series stationary, inspect its ACF and PACF together. The <strong>ACF</strong> measures the correlation between observations separated by lag \(k\). The <strong>PACF</strong> measures their linear correlation after removing the linear effects of the intermediate lags.</p>
-              <div class="math-block">\[\rho(k)=\operatorname{Corr}(Y_t,Y_{t-k}),\qquad \operatorname{PACF}(k)=\operatorname{Corr}(u_t,v_t).\]</div>
-              <p>Here \(u_t\) and \(v_t\) are the residuals from separately regressing \(Y_t\) and \(Y_{t-k}\) on the intermediate observations \(Y_{t-1},\ldots,Y_{t-k+1}\), with an intercept. At lag 1, ACF and PACF are identical.</p>
+              <p>After making the series stationary, inspect its ACF and PACF together. See <a href="#correlation/ts-autocorrelation">Autocovariance and Autocorrelation</a> and <a href="#correlation/ts-partial-autocorrelation">Partial Autocorrelation (PACF)</a> for definitions and derivations.</p>
               <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Candidate model</th><th>ACF</th><th>PACF</th><th>How to choose the order</th></tr></thead><tbody>
                 <tr><td style="width:18%"><strong>AR(\(p\))</strong></td><td>Tails off</td><td>Cuts off after lag \(p\)</td><td>Use the last meaningful PACF lag as the initial \(p\).</td></tr>
                 <tr><td style="width:18%"><strong>MA(\(q\))</strong></td><td>Cuts off after lag \(q\)</td><td>Tails off</td><td>Use the last meaningful ACF lag as the initial \(q\).</td></tr>
@@ -753,7 +819,7 @@
               <div class="math-block">\[W_t=c+\sum_{i=1}^p\phi_iW_{t-i}+\varepsilon_t+\sum_{j=1}^q\theta_j\varepsilon_{t-j}.\]</div>
               <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Parameter</th><th>Meaning</th><th>Selection</th></tr></thead><tbody>
               <tr><td>\(p\)</td><td>Number of AR lags of the differenced series.</td><td>PACF cutoff for pure AR models; compare AIC/BIC or validation error.</td></tr>
-              <tr><td>\(d\)</td><td>Number of ordinary differences needed to remove unit roots.</td><td>Inspect levels and differences, use the <a href="#correlation-stationarity/ts-stationarity-tests">ADF test</a>, and select the smallest appropriate order.</td></tr>
+              <tr><td>\(d\)</td><td>Number of ordinary differences needed to remove unit roots.</td><td>Inspect levels and differences, use the <a href="#stationarity/ts-stationarity-tests">ADF test</a>, and select the smallest appropriate order.</td></tr>
               <tr><td>\(q\)</td><td>Number of lagged innovations.</td><td>ACF cutoff for pure MA models; compare candidate ARMA orders otherwise.</td></tr>
               </tbody></table></div>
               <div class="math-block">\[\begin{aligned}d=0:\quad W_t&amp;=Y_t,\\d=1:\quad W_t&amp;=Y_t-Y_{t-1},\\d=2:\quad W_t&amp;=Y_t-2Y_{t-1}+Y_{t-2}.\end{aligned}\]</div>
@@ -842,7 +908,7 @@
               </ol>
               <div class="math-block">\[\widehat z_t=\frac{e_t}{\widehat\sigma_t}.\]</div>
               <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Diagnostic</th><th>What it checks</th></tr></thead><tbody>
-                <tr><td>ACF / <a href="#correlation-stationarity/ts-autocorrelation-tests">Ljung–Box</a> on \(\widehat z_t\)</td><td>Remaining linear serial dependence, suggesting mean-model misspecification</td></tr>
+                <tr><td>ACF / <a href="#correlation/ts-autocorrelation-tests">Ljung–Box</a> on \(\widehat z_t\)</td><td>Remaining linear serial dependence, suggesting mean-model misspecification</td></tr>
                 <tr><td>ACF / Ljung–Box on \(\widehat z_t^2\); ARCH-LM on \(\widehat z_t\)</td><td>Remaining volatility dependence, suggesting variance-model misspecification</td></tr>
                 <tr><td>Distribution of \(\widehat z_t\)</td><td>Whether the assumed innovation distribution describes the standardized errors, including their tails</td></tr>
               </tbody></table></div>
@@ -851,8 +917,157 @@
           </article>
         </section>
 
+        <section class="category-page" id="page-cross-validation" data-category="cross-validation" aria-labelledby="cross-validation-title" hidden>
+          <div class="page-heading"><h1 id="cross-validation-title">Cross-Validation</h1></div>
+          <article class="problem topic" id="ts-kfold" data-id="ts-kfold" data-title="Why Ordinary K-Fold Is Problematic" data-summary="Random and blocked k-fold versus chronological forecasting" data-keywords="k fold shuffled random temporal dependence future training cross validation leakage">
+            <header class="problem-header"><div class="problem-heading"><h2>Why Ordinary K-Fold Is Problematic</h2></div></header>
+            <div class="topic-body">
+              <p>Cross-validation estimates how well a model generalizes and helps select features, hyperparameters and model specifications. In ordinary \(K\)-fold cross-validation, the sample is divided into \(K\) folds. Each fold is used for testing once while the remaining folds are used for training.</p>
+              <p>For time series, this is usually inappropriate for evaluating a live forecasting system:</p>
+              <ul class="tight-steps"><li><strong>Future training observations:</strong> a model may learn from later dates before predicting earlier dates, even when the folds are contiguous and not shuffled.</li><li><strong>Temporal dependence:</strong> adjacent rows can be highly correlated or share the same rolling features, making a random test set too similar to training.</li><li><strong>Overlapping targets:</strong> forward-return labels can share underlying future observations across train/test boundaries.</li></ul>
+              <div class="la-example"><h3>Example: five consecutive monthly folds</h3><p>If March is the test fold, ordinary k-fold trains on January, February, April and May. A real forecast made in March could not have learned from April or May. Turning off shuffling does not solve this problem.</p>
+              <figure class="diag-plot"><svg viewBox="0 0 580 112" style="display:block;width:min(100%,620px);height:auto" role="img" aria-label="Ordinary blocked k-fold trains on January, February, April and May to test March, while walk-forward trains only on January and February" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial,sans-serif" font-size="12" fill="#536372"><text x="12" y="38">Blocked k-fold</text><text x="12" y="76">Walk-forward</text><text x="175" y="15" text-anchor="middle">Jan</text><rect x="136" y="22" width="78" height="23" rx="3" fill="#dcebe7"/><rect x="136" y="60" width="78" height="23" rx="3" fill="#dcebe7" stroke="none"/><text x="263" y="15" text-anchor="middle">Feb</text><rect x="224" y="22" width="78" height="23" rx="3" fill="#dcebe7"/><rect x="224" y="60" width="78" height="23" rx="3" fill="#dcebe7" stroke="none"/><text x="351" y="15" text-anchor="middle">Mar</text><rect x="312" y="22" width="78" height="23" rx="3" fill="#e8b894"/><rect x="312" y="60" width="78" height="23" rx="3" fill="#e8b894" stroke="none"/><text x="439" y="15" text-anchor="middle">Apr</text><rect x="400" y="22" width="78" height="23" rx="3" fill="#dcebe7"/><rect x="400" y="60" width="78" height="23" rx="3" fill="#ffffff" stroke="#dce4e9"/><text x="527" y="15" text-anchor="middle">May</text><rect x="488" y="22" width="78" height="23" rx="3" fill="#dcebe7"/><rect x="488" y="60" width="78" height="23" rx="3" fill="#ffffff" stroke="#dce4e9"/><rect x="137" y="94" width="14" height="12" rx="2" fill="#dcebe7"/><text x="157" y="104">Training</text><rect x="235" y="94" width="14" height="12" rx="2" fill="#e8b894"/><text x="255" y="104">Evaluation</text><rect x="350" y="94" width="14" height="12" rx="2" fill="#fff" stroke="#dce4e9"/><text x="370" y="104">Unused</text></g></svg></figure></div>
+              <p>Use chronological validation for real-time forecasting. For research that deliberately tests held-out historical scenarios rather than replaying a live strategy, purged cross-validation and CPCV offer a different evaluation design.</p></div>
+          </article>
+          <article class="problem topic" id="ts-time-validation" data-id="ts-time-validation" data-title="Time-Ordered Validation" data-summary="Chronological splits, walk-forward validation, overlapping labels, purging and embargo" data-keywords="time series cross validation train test validation rolling expanding walk forward purged embargo gap nested overlapping labels">
+            <header class="problem-header"><div class="problem-heading"><h2>Time-Ordered Validation</h2></div></header>
+            <div class="topic-body">
+              <p>For a chronological forecasting experiment, train on past observations, tune on later validation periods and reserve a final period that is not used for model selection.</p>
+              <div class="math-block">\[\underbrace{1,\ldots,t_1}_{\text{Training}}\quad\underbrace{t_1+1,\ldots,t_2}_{\text{Validation}}\quad\underbrace{t_2+1,\ldots,T}_{\text{Final test}}\]</div>
+              <p>The intervals above describe the chronological order; boundaries must also account for the availability of labels and the execution horizon.</p>
+              <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Method</th><th>Advantages</th><th>Limitations</th></tr></thead><tbody>
+                <tr><td>Chronological holdout</td><td>Simple and fast; preserves temporal ordering.</td><td>Performance may depend heavily on a single market regime or split date.</td></tr>
+                <tr><td>Expanding-window walk-forward</td><td>Train on all available history and evaluate the next block; uses more data over time.</td><td>Old data may be less relevant after structural changes; repeated fitting is costly.</td></tr>
+                <tr><td>Rolling-window walk-forward</td><td>Train on a fixed-length recent window; can adapt to changing regimes.</td><td>Discards older information and may produce noisy parameter estimates with short windows.</td></tr>
+              </tbody></table></div>
+              <figure class="diag-plot">
+                <svg viewBox="0 0 660 228" style="display:block;width:min(100%,750px);height:auto" role="img" aria-label="Three expanding windows and three rolling windows, each followed by a future evaluation block" xmlns="http://www.w3.org/2000/svg">
+                  <g font-family="Arial,sans-serif" font-size="12" fill="#536372">
+                    <text x="15" y="22" font-size="14" font-weight="bold">Expanding window</text><text x="348" y="22" font-size="14" font-weight="bold">Rolling window</text>
+                    <g fill="#dcebe7"><rect x="15" y="39" width="112" height="24" rx="3"/><rect x="15" y="76" width="160" height="24" rx="3"/><rect x="15" y="113" width="208" height="24" rx="3"/><rect x="348" y="39" width="112" height="24" rx="3"/><rect x="396" y="76" width="112" height="24" rx="3"/><rect x="444" y="113" width="112" height="24" rx="3"/></g>
+                    <g fill="#e8b894"><rect x="129" y="39" width="46" height="24" rx="3"/><rect x="177" y="76" width="46" height="24" rx="3"/><rect x="225" y="113" width="46" height="24" rx="3"/><rect x="462" y="39" width="46" height="24" rx="3"/><rect x="510" y="76" width="46" height="24" rx="3"/><rect x="558" y="113" width="46" height="24" rx="3"/></g>
+                    <g stroke="#8595a0" fill="none"><path d="M15 157 H279 l-6 -4 m6 4 l-6 4"/><path d="M348 157 H612 l-6 -4 m6 4 l-6 4"/></g><text x="147" y="176" text-anchor="middle">Time</text><text x="480" y="176" text-anchor="middle">Time</text>
+                    <rect x="176" y="196" width="18" height="13" rx="2" fill="#dcebe7"/><text x="201" y="207">Training</text><rect x="285" y="196" width="18" height="13" rx="2" fill="#e8b894"/><text x="310" y="207">Evaluation</text>
+                  </g>
+                </svg><figcaption>Each evaluation window follows its training window. Insert a gap when needed to prevent overlapping or unavailable labels.</figcaption>
+              </figure>
+              <h3>How to implement walk-forward validation</h3>
+              <p>Choose the initial training length, evaluation-block length and refitting frequency to reflect the intended live workflow. For each split, fit a fresh preprocessing pipeline and model using only eligible training data. Predict the next block, save the predictions, then advance the training and evaluation dates. An expanding window retains earlier observations; a rolling window drops them as new data arrive.</p>
+              <div class="la-example"><h3>Example: 120-day initial training window, 20-day evaluation blocks</h3><div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Split</th><th>Expanding training</th><th>Rolling training</th><th>Evaluation</th></tr></thead><tbody><tr><td>1</td><td>1–120</td><td>1–120</td><td>121–140</td></tr><tr><td>2</td><td>1–140</td><td>21–140</td><td>141–160</td></tr><tr><td>3</td><td>1–160</td><td>41–160</td><td>161–180</td></tr></tbody></table></div><p>These ranges show the window geometry before removing unavailable labels at the boundaries. A 20-day evaluation block means the parameters remain fixed for that block; features may update at each decision date using newly available observations. If the objective is instead a fixed-origin 20-step forecast, future realized features cannot be used.</p></div>
+              <h3>Overlapping labels: purging and embargo</h3>
+              <p>For an \(h\)-period return label \(y_t=\log(P_{t+h}/P_t)\), the outcome is not known until \(t+h\). If validation starts at decision time \(s\), training labels should be available by \(s\) (or strictly before \(s\) if fitting occurs before the observation at \(s\)). For a strict separation, retain only training rows with \(t+h&lt;s\).</p>
+              <p><strong>Purging</strong> removes training examples whose label-information intervals overlap evaluation intervals. An <strong>embargo</strong> excludes an additional interval after an evaluation block when a cross-validation scheme also permits later observations in its training folds. For ordinary past-only walk-forward validation, use the required pre-evaluation gap instead. Neither technique makes training on future observations a realistic live forecasting experiment.</p>
+              <div class="la-example"><h3>Example: five-day return labels</h3><p>If validation begins at day 101 and each label is calculated using the close five days later, the last strictly eligible training feature date is day 95 (label ends on day 100). Training rows dated 96–100 would use labels extending into validation and must be excluded from that fit.</p></div>
+              <p><strong>Model selection:</strong> tune hyperparameters and features on the training/validation folds only. After selection, refit using the allowed past data and evaluate the untouched test period, following the same retraining policy that would be used live.</p>
+<details class="solution"><summary><span class="show-label">Show Python implementation</span><span class="hide-label">Hide Python implementation</span><span class="solution-arrow"></span></summary><div class="solution-content"><div class="python-example"><span class="code-language">Python</span><pre><code>from sklearn.model_selection import TimeSeriesSplit
+
+# Five-period forward labels and strict separation at the boundary
+# X and y are chronologically sorted with one row per period
+h = 5
+expanding = TimeSeriesSplit(n_splits=5, test_size=20, gap=h)
+rolling = TimeSeriesSplit(n_splits=5, test_size=20, gap=h,
+                          max_train_size=120)
+
+for train, test in rolling.split(X):
+    assert train[-1] + h &lt; test[0]
+    # Fit preprocessing and model on X[train], y[train]
+    # Predict X[test] without fitting on the test block</code></pre></div></div></details>
+            </div>
+          </article>
+          <article class="problem topic" id="ts-cpcv" data-id="ts-cpcv" data-title="Combinatorial Purged Cross-Validation (CPCV)" data-summary="López de Prado CPCV, chronological groups, purge and embargo, reconstructed evaluation paths and Python implementation" data-keywords="CPCV combinatorial purged cross validation Lopez de Prado backtest paths multiple scenarios skfolio">
+            <header class="problem-header"><div class="problem-heading"><h2>Combinatorial Purged Cross-Validation (CPCV)</h2></div></header>
+            <div class="topic-body">
+              <p>In <em>Advances in Financial Machine Learning</em> (2018, Chapter 12), Marcos López de Prado introduces CPCV to assess a strategy across multiple combinations of held-out time periods rather than relying on a single sequence of out-of-sample predictions. Its main practical advantage is obtaining a distribution of performance measures across reconstructed backtest paths.</p>
+              <h3>How it works</h3>
+              <ol class="tight-steps"><li>Split the research sample into \(N\) consecutive groups without shuffling.</li><li>Choose \(k\) groups for testing and use the remaining \(N-k\) for training. Repeat for every combination of test groups.</li><li>For each split, remove training labels whose information intervals overlap the test labels (purging). Add an embargo after each test block to reduce leakage from nearby subsequent training observations.</li><li>Fit a new model, including all preprocessing, on the remaining training rows. Predict each held-out group and store its predictions together with the group and split identifiers.</li><li>Combine held-out predictions into complete chronological paths, using each group once in each path and each group–split prediction once across all paths.</li><li>Evaluate each path separately. Compare median performance, dispersion and poor-performing paths rather than selecting the best path.</li></ol>
+              <div class="math-block">\[\text{Number of fits}=\binom{N}{k},\qquad \text{Number of paths}=\binom{N-1}{k-1}.\]</div>
+              <div class="la-example"><h3>Example: six groups, two held out per split</h3><p>Divide 600 ordered observations into six 100-observation groups G1–G6. Test on two groups at a time. This produces 15 model fits, each initially using 400 observations for training and 200 for testing. Purging and embargo reduce the training count further.</p><div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Split</th><th>Test groups</th><th>Training groups (before purging)</th></tr></thead><tbody><tr><td>S1</td><td>G1, G2</td><td>G3, G4, G5, G6</td></tr><tr><td>S2</td><td>G1, G3</td><td>G2, G4, G5, G6</td></tr><tr><td>S6</td><td>G2, G3</td><td>G1, G4, G5, G6</td></tr><tr><td>S15</td><td>G5, G6</td><td>G1, G2, G3, G4</td></tr></tbody></table></div>
+              <p>Each group is held out in five different splits, giving five sets of predictions for each group. One possible reconstruction is shown below; S1–S15 denote the test-pair combinations in lexicographic order.</p><div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Chronological group</th><th>Path 1</th><th>Path 2</th><th>Path 3</th><th>Path 4</th><th>Path 5</th></tr></thead><tbody><tr><td>G1</td><td>S1</td><td>S2</td><td>S3</td><td>S4</td><td>S5</td></tr><tr><td>G2</td><td>S1</td><td>S6</td><td>S7</td><td>S8</td><td>S9</td></tr><tr><td>G3</td><td>S2</td><td>S6</td><td>S10</td><td>S11</td><td>S12</td></tr><tr><td>G4</td><td>S3</td><td>S7</td><td>S10</td><td>S13</td><td>S14</td></tr><tr><td>G5</td><td>S4</td><td>S8</td><td>S11</td><td>S13</td><td>S15</td></tr><tr><td>G6</td><td>S5</td><td>S9</td><td>S12</td><td>S14</td><td>S15</td></tr></tbody></table></div>
+              <p>Read down each path from G1 to G6 to recover its 600 time-ordered predictions. For instance, Path 1 uses S1 for G1 and G2, S2 for G3, S3 for G4, S4 for G5 and S5 for G6. Each entry represents predictions made with that group excluded from training, not a new fit. Five paths do not mean five independent samples.</p></div>
+              <h3>Purging and embargo in practice</h3>
+              <p>Suppose the held-out feature dates are days 101–200, the target is a five-day forward return, and each label uses the closed information interval \([t,t+5]\). The test information spans days 101–205. Remove training dates 96–100 and 201–205 because their label intervals overlap the test information. With an extra five-day embargo after the last test label ends, also remove days 206–210. Repeat this for every test block, keeping only the remaining training rows.</p>
+              <p>Use actual label start/end timestamps for irregularly spaced data, variable holding periods or event-based labels. Choose the embargo in advance based on feature lookbacks and dependence; a fixed five-day embargo is just an illustrative choice, not a universal rule.</p>
+              <h3>Python implementation</h3>
+              <p>The runnable example uses five-period forward log-return labels, six folds and two held-out folds. It implements interval purging, a conservative additional embargo, training-only scaling, model fitting and the path reconstruction above. The data are simulated; the goal is to show the mechanics, not a profitable strategy.</p><details class="solution"><summary><span class="show-label">Show Python implementation</span><span class="hide-label">Hide Python implementation</span><span class="solution-arrow"></span></summary><div class="solution-content"><div class="python-example"><span class="code-language">Python</span><pre><code>import numpy as np
+from itertools import combinations
+from math import comb
+from sklearn.base import clone
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+# Synthetic ordered data with five-period forward log-return labels
+rng = np.random.default_rng(42)
+T, h, N, k, embargo = 600, 5, 6, 2, 5
+r = rng.normal(0, 0.01, T + h + 1)
+t = np.arange(1, T + 1)
+X = np.column_stack([r[t], r[t - 1]])
+y = np.array([r[i + 1:i + h + 1].sum() for i in t])
+label_end = t + h
+
+# Consecutive groups and number of complete paths
+folds = np.array_split(np.arange(T), N)
+n_paths = comb(N - 1, k - 1)
+paths = np.full((n_paths, T), np.nan)
+next_path = np.zeros(N, dtype=int)
+model = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
+
+for test_groups in combinations(range(N), k):
+    test = np.concatenate([folds[g] for g in test_groups])
+    keep = np.ones(T, dtype=bool)
+    keep[test] = False
+
+    for g in test_groups:
+        block = folds[g]
+        lo = t[block[0]]
+        hi = label_end[block].max()
+
+        # Purge overlapping closed label intervals
+        keep &amp;= ~((t &lt;= hi) &amp; (label_end &gt;= lo))
+
+        # Extra embargo after the last test label ends
+        keep &amp;= ~((t &gt; hi) &amp; (t &lt;= hi + embargo))
+
+    train = np.flatnonzero(keep)
+    fitted = clone(model).fit(X[train], y[train])
+
+    # Store one prediction per observation per complete path
+    for g in test_groups:
+        block = folds[g]
+        path = next_path[g]
+        paths[path, block] = fitted.predict(X[block])
+        next_path[g] += 1
+
+assert np.all(next_path == n_paths)
+assert np.isfinite(paths).all()
+
+# Evaluate each reconstructed chronological path
+mae = np.mean(np.abs(paths - y[None, :]), axis=1)
+print(&quot;MAE per path:&quot;, mae)
+print(&quot;Median MAE:&quot;, np.median(mae))</code></pre></div></div></details>
+              <p>For a production implementation, packages such as <a href="https://skfolio.org/generated/skfolio.model_selection.CombinatorialPurgedCV.html">skfolio (CombinatorialPurgedCV)</a> provide split and path utilities; verify how their purge and embargo sizes correspond to your label intervals.</p>
+              <p>For trading strategies, transform predictions into positions and simulate each path with consistent execution and transaction costs (see <a href="#backtesting/ts-backtest-performance">Backtesting</a>). With overlapping five-day targets, do not simply compound each five-day return as though it were a daily strategy return.</p>
+              <h3>When to use CPCV</h3>
+              <p><strong>Advantages:</strong> multiple held-out scenarios; comparable training fractions; a distribution of metrics rather than one result; explicit protection against overlapping labels.</p>
+              <p><strong>Disadvantages:</strong> many model fits; related paths share data; some training dates occur after test dates. Purging and embargo do not remove this last distinction from a live simulation.</p>
+              <p><strong>Practical choice:</strong> CPCV is particularly useful for research robustness and model comparison. Walk-forward validation is the more direct choice when the goal is to reproduce real-time training and trading. Use CPCV within the research sample and keep a final chronological test untouched. Do not select hyperparameters on CPCV paths and then treat the same paths as independent final evidence.</p>
+              <p class="notation-note">Reference: Marcos López de Prado, <em>Advances in Financial Machine Learning</em>, Wiley (2018), Chapters 7 and 12. See also the linked skfolio implementation documentation.</p></div>
+          </article>
+          <article class="problem topic" id="ts-cv-choice" data-id="ts-cv-choice" data-title="Which Validation Method Should I Use?" data-summary="Practical comparison of chronological validation and CPCV" data-keywords="choose validation methods walk forward CPCV final test research">
+            <header class="problem-header"><div class="problem-heading"><h2>Which Validation Method Should I Use?</h2></div></header>
+            <div class="topic-body"><div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Method</th><th>Best use</th><th>Main trade-off</th></tr></thead><tbody><tr><td>Expanding walk-forward</td><td>Stable relationships; use all available history</td><td>Slow to adapt to changes</td></tr><tr><td>Rolling walk-forward</td><td>Changing predictor–target relationships</td><td>Less data; noisier fits</td></tr><tr><td>CPCV</td><td>Compare models across held-out historical scenarios</td><td>More computation; not a chronological live replay</td></tr><tr><td>Final chronological holdout</td><td>Assess a selected strategy on unseen later data</td><td>One realized market history</td></tr></tbody></table></div><p>A practical workflow is to select candidate features and models using the research sample (walk-forward or CPCV), lock the strategy and its retraining schedule, then evaluate on an untouched later period with realistic trading constraints.</p><p>See <a href="#backtesting/ts-leakage">Data Leakage and Look-Ahead Bias</a> and <a href="#backtesting/ts-backtest-checklist">Practical Backtest Validation Workflow</a> for the wider experiment design.</p></div>
+          </article>
+        </section>
+
         <section class="category-page" id="page-backtesting" data-category="backtesting" aria-labelledby="backtesting-title" hidden>
-          <div class="page-heading"><h1 id="backtesting-title">Leakage, Look-Ahead Bias and Backtesting</h1></div>
+          <div class="page-heading"><h1 id="backtesting-title">Backtesting</h1></div>
+          <article class="problem topic" id="ts-backtesting-intro" data-id="ts-backtesting-intro" data-title="Why Backtesting Matters" data-summary="Historical simulation, economic value and research workflow" data-keywords="backtesting historical strategy simulation importance purpose live execution out of sample">
+            <header class="problem-header"><div class="problem-heading"><h2>Why Backtesting Matters</h2></div></header>
+            <div class="topic-body">
+              <p>A backtest simulates how a defined trading strategy would have performed on historical data. It connects a statistical prediction to a sequence of positions, trades, costs and portfolio returns. Its purpose is to assess whether an apparent signal has enough economic value to justify further research or forward testing.</p>
+              <p>A useful backtest answers three questions:</p><ul class="tight-steps"><li><strong>Predictability:</strong> does the signal improve forecasts relative to a realistic baseline on unseen data?</li><li><strong>Profitability:</strong> does a feasible trading rule generate positive net performance after costs, relative to an appropriate benchmark?</li><li><strong>Robustness:</strong> is performance stable across periods, market regimes, assets and reasonable parameter choices, or driven by a few trades?</li></ul>
+              <p>Backtesting can fail even if the statistical model is correct: trades may not be executable at the assumed prices, the apparent signal may disappear, or the strategy may have been selected from many unsuccessful trials. Separate model selection from final evaluation using <a href="#cross-validation">Cross-Validation</a>, then simulate the trading rules using only information available at each historical decision time.</p></div>
+          </article>
           <article class="problem topic" id="ts-leakage" data-id="ts-leakage" data-title="Data Leakage and Look-Ahead Bias" data-summary="Information available at prediction time, target alignment and point-in-time data" data-keywords="data leakage look ahead bias lookahead target leakage feature engineering availability timestamp point in time revisions">
             <header class="problem-header"><div class="problem-heading"><h2>Data Leakage and Look-Ahead Bias</h2></div></header>
             <div class="topic-body">
@@ -874,35 +1089,7 @@
               </div>
             </div>
           </article>
-          <article class="problem topic" id="ts-time-validation" data-id="ts-time-validation" data-title="Time-Ordered Validation" data-summary="Chronological splits, walk-forward validation, overlapping labels, purging and embargo" data-keywords="time series cross validation train test validation rolling expanding walk forward purged embargo gap nested overlapping labels">
-            <header class="problem-header"><div class="problem-heading"><h2>Time-Ordered Validation</h2></div></header>
-            <div class="topic-body">
-              <p>Randomly shuffling observations generally produces an unrealistic forecasting experiment: later observations can enter training while earlier observations are used for testing. Temporal dependence can also make nearby training and test samples highly similar. Instead, train on the past, tune on later validation periods and test on a final period not used in any model-selection decision.</p>
-              <div class="math-block">\[\underbrace{1,\ldots,t_1}_{\text{Training}}\quad\underbrace{t_1+1,\ldots,t_2}_{\text{Validation}}\quad\underbrace{t_2+1,\ldots,T}_{\text{Final test}}\]</div>
-              <p>The intervals above describe the chronological order; boundaries must also account for the availability of labels and the execution horizon.</p>
-              <div class="topic-table-wrap"><table class="theory-table"><thead><tr><th>Method</th><th>Advantages</th><th>Limitations</th></tr></thead><tbody>
-                <tr><td>Chronological holdout</td><td>Simple and fast; preserves temporal ordering.</td><td>Performance may depend heavily on a single market regime or split date.</td></tr>
-                <tr><td>Expanding-window walk-forward</td><td>Train on all available history and evaluate the next block; uses more data over time.</td><td>Old data may be less relevant after structural changes; repeated fitting is costly.</td></tr>
-                <tr><td>Rolling-window walk-forward</td><td>Train on a fixed-length recent window; can adapt to changing regimes.</td><td>Discards older information and may produce noisy parameter estimates with short windows.</td></tr>
-              </tbody></table></div>
-              <figure class="diag-plot">
-                <svg viewBox="0 0 660 228" style="display:block;width:min(100%,750px);height:auto" role="img" aria-label="Three expanding windows and three rolling windows, each followed by a future evaluation block" xmlns="http://www.w3.org/2000/svg">
-                  <g font-family="Arial,sans-serif" font-size="12" fill="#536372">
-                    <text x="15" y="22" font-size="14" font-weight="bold">Expanding window</text><text x="348" y="22" font-size="14" font-weight="bold">Rolling window</text>
-                    <g fill="#dcebe7"><rect x="15" y="39" width="112" height="24" rx="3"/><rect x="15" y="76" width="160" height="24" rx="3"/><rect x="15" y="113" width="208" height="24" rx="3"/><rect x="348" y="39" width="112" height="24" rx="3"/><rect x="396" y="76" width="112" height="24" rx="3"/><rect x="444" y="113" width="112" height="24" rx="3"/></g>
-                    <g fill="#e8b894"><rect x="129" y="39" width="46" height="24" rx="3"/><rect x="177" y="76" width="46" height="24" rx="3"/><rect x="225" y="113" width="46" height="24" rx="3"/><rect x="462" y="39" width="46" height="24" rx="3"/><rect x="510" y="76" width="46" height="24" rx="3"/><rect x="558" y="113" width="46" height="24" rx="3"/></g>
-                    <g stroke="#8595a0" fill="none"><path d="M15 157 H279 l-6 -4 m6 4 l-6 4"/><path d="M348 157 H612 l-6 -4 m6 4 l-6 4"/></g><text x="147" y="176" text-anchor="middle">Time</text><text x="480" y="176" text-anchor="middle">Time</text>
-                    <rect x="176" y="196" width="18" height="13" rx="2" fill="#dcebe7"/><text x="201" y="207">Training</text><rect x="285" y="196" width="18" height="13" rx="2" fill="#e8b894"/><text x="310" y="207">Evaluation</text>
-                  </g>
-                </svg><figcaption>Each evaluation window follows its training window. Insert a gap when needed to prevent overlapping or unavailable labels.</figcaption>
-              </figure>
-              <h3>Overlapping labels: purging and embargo</h3>
-              <p>For an \(h\)-period return label \(y_t=\log(P_{t+h}/P_t)\), the outcome is not known until \(t+h\). If validation starts at decision time \(s\), training labels should be available by \(s\) (or strictly before \(s\) if fitting occurs before the observation at \(s\)). For a strict separation, retain only training rows with \(t+h&lt;s\).</p>
-              <p><strong>Purging</strong> removes training examples whose label-information intervals overlap evaluation intervals. An <strong>embargo</strong> excludes an additional interval after an evaluation block when a cross-validation scheme also permits later observations in its training folds. For ordinary past-only walk-forward validation, use the required pre-evaluation gap instead. Neither technique makes training on future observations a realistic live forecasting experiment.</p>
-              <div class="la-example"><h3>Example: five-day return labels</h3><p>If validation begins at day 101 and each label needs the next five closing prices, the last strictly eligible training feature date is day 95 (label ends on day 100). Training rows dated 96–100 would use labels extending into validation and must be excluded from that fit.</p></div>
-              <p><strong>Model selection:</strong> tune hyperparameters and features on the training/validation folds only. After selection, refit using the allowed past data and evaluate the untouched test period, following the same retraining policy that would be used live.</p>
-            </div>
-          </article>
+
           <article class="problem topic" id="ts-backtest-bias" data-id="ts-backtest-bias" data-title="Common Backtesting Biases" data-summary="Survivorship bias, selection bias, overfitting, multiple testing, nonstationarity and unrealistic execution" data-keywords="backtest biases survivorship delisting selection data snooping p hacking multiple comparisons overfit regime slippage liquidity market impact transaction cost">
             <header class="problem-header"><div class="problem-heading"><h2>Common Backtesting Biases</h2></div></header>
             <div class="topic-body">
@@ -911,7 +1098,7 @@
                 <tr><td>Selection bias</td><td>Choosing assets, sectors, periods or examples after observing strong performance.</td><td>Define the universe, inclusion rules and evaluation periods before testing.</td></tr>
                 <tr><td>Data snooping / multiple testing</td><td>Trying many strategies and reporting the best makes noise look like a signal.</td><td>Track all trials, adjust for multiple comparisons where applicable, and use independent validation and a final test.</td></tr>
                 <tr><td>Overfitting</td><td>Too many features, parameters or optimized thresholds capture historical noise.</td><td>Prefer simpler models, regularization and walk-forward model selection. Check sensitivity to small parameter changes.</td></tr>
-                <tr><td>Nonstationarity / regime changes</td><td>Relationships observed in one regime may disappear in another.</td><td>Evaluate separate market regimes, rolling performance, stability of parameters and <a href="#correlation-stationarity/ts-stationarity">stationarity</a> where relevant.</td></tr>
+                <tr><td>Nonstationarity / regime changes</td><td>Relationships observed in one regime may disappear in another.</td><td>Evaluate separate market regimes, rolling performance, stability of parameters and <a href="#stationarity/ts-stationarity">stationarity</a> where relevant.</td></tr>
                 <tr><td>Unrealistic execution</td><td>Filling trades at unavailable prices, ignoring spreads, fees, slippage or market impact overstates achievable returns.</td><td>Use feasible execution times and prices; model turnover, costs, liquidity, capacity and shorting/financing constraints.</td></tr>
                 <tr><td>Unmodeled risk exposures</td><td>Profits may simply reflect market, sector or other systematic factor exposure rather than an independent signal.</td><td>Compare against suitable benchmarks, estimate factor exposures and inspect leverage and concentration.</td></tr>
                 <tr><td>Dependence and outliers</td><td>Overlapping returns or a few exceptional days can create an illusion of reliable performance.</td><td>Inspect return contributions, rolling results and drawdowns; use dependence-aware uncertainty estimates.</td></tr>
@@ -919,6 +1106,8 @@
               <div class="la-example"><h3>Example: multiple testing</h3><p>Suppose 20 independent strategies have no true predictive power and each is tested at significance level 5%. The probability of at least one false rejection is</p>
                 <div class="math-block">\[P(\text{at least one false positive})=1-(1-0.05)^{20}\approx0.642.\]</div>
                 <p>There is roughly a 64% chance of finding at least one apparently significant strategy by chance alone. For correlated tests this calculation does not generally hold; the Bonferroni threshold \(\alpha/m\) controls the family-wise error rate even without independence.</p>
+                <p>Here the expected number of false positives is \(20\times0.05=1\). Bonferroni at a family-wise level of 5% requires each p-value to be at most \(0.05/20=0.0025\). If the goal is to screen many signals while controlling the expected proportion of false discoveries among rejected hypotheses, use Benjamini–Hochberg under its usual independence or positive-dependence conditions.</p>
+                <p>Count all tried signals, assets, horizons and parameter configurations that belong to the same research family. A multiple-testing correction cannot undo repeated optimization on the final test sample; keep a separate untouched test.</p>
               </div>
             </div>
           </article>
@@ -940,7 +1129,7 @@
                 <tr><td>Benchmark / factor-adjusted performance</td><td>Whether returns add value beyond passive exposure and known risk factors.</td></tr>
               </tbody></table></div>
               <p>For serially uncorrelated, covariance-stationary excess returns, annualized Sharpe is commonly approximated by \(\sqrt K\,\widehat S\), where \(K\) is the number of periods per year. With autocorrelation, this scaling can misstate risk.</p>
-              <div class="la-derivation"><h4>Why serial dependence matters when aggregating returns</h4><p>For a covariance-stationary return series with autocovariance \(\gamma(k)\) (see <a href="#correlation-stationarity/ts-autocorrelation">Autocovariance and Autocorrelation</a>), the variance of a sum over \(K\) periods is</p><div class="math-block">\[\begin{aligned}\operatorname{Var}\left(\sum_{t=1}^{K}r_t\right)&amp;=\sum_{i=1}^{K}\sum_{j=1}^{K}\operatorname{Cov}(r_i,r_j)\\&amp;=K\gamma(0)+2\sum_{k=1}^{K-1}(K-k)\gamma(k).\end{aligned}\]</div><p>The square-root-of-time volatility rule follows only when the weighted autocovariance contribution is zero. Positive serial correlation can cause the usual scaling to underestimate aggregated volatility. The derivation is for additive returns (e.g. log returns), not exact compounded simple returns.</p></div>
+              <div class="la-derivation"><h4>Why serial dependence matters when aggregating returns</h4><p>For a covariance-stationary return series with autocovariance \(\gamma(k)\) (see <a href="#correlation/ts-autocorrelation">Autocovariance and Autocorrelation</a>), the variance of a sum over \(K\) periods is</p><div class="math-block">\[\begin{aligned}\operatorname{Var}\left(\sum_{t=1}^{K}r_t\right)&amp;=\sum_{i=1}^{K}\sum_{j=1}^{K}\operatorname{Cov}(r_i,r_j)\\&amp;=K\gamma(0)+2\sum_{k=1}^{K-1}(K-k)\gamma(k).\end{aligned}\]</div><p>The square-root-of-time volatility rule follows only when the weighted autocovariance contribution is zero. Positive serial correlation can cause the usual scaling to underestimate aggregated volatility. The derivation is for additive returns (e.g. log returns), not exact compounded simple returns.</p></div>
               <p>Use HAC standard errors or a suitable block bootstrap to quantify uncertainty in average returns under temporal dependence. A high historical Sharpe ratio or a small p-value by itself does not establish robust out-of-sample performance.</p>
             </div>
           </article>
@@ -1014,7 +1203,7 @@
         <tr><td>Seasonal data</td><td>Most recent observation from the same seasonal position</td><td>For monthly sales, use the last available value for the same month</td></tr>
         <tr><td>Variance</td><td>Previous realized variance or historical average variance</td><td>Compare volatility models on the variance scale</td></tr>
       </tbody></table></div>
-      <p>Construct the benchmark using only information available at the forecast origin. Use the <a href="#backtesting/ts-time-validation">time-ordered validation</a> procedure for both models.</p>
+      <p>Construct the benchmark using only information available at the forecast origin. Use the <a href="#cross-validation/ts-time-validation">time-ordered validation</a> procedure for both models.</p>
 
     </div>
   </article>
@@ -1241,7 +1430,9 @@
     }
 
     function syncFromHash() {
-      const [category, topicId] = decodeURIComponent(window.location.hash.slice(1)).split('/')
+      let [category, topicId] = decodeURIComponent(window.location.hash.slice(1)).split('/')
+      if (category === 'backtesting' && topicId === 'ts-time-validation') category = 'cross-validation'
+      if (category === 'correlation-stationarity') category = topicId && topicId.startsWith('ts-stationar') ? 'stationarity' : 'correlation'
       showCategory(validCategory(category) ? category : 'definition-decomposition', topicId || '')
     }
 
