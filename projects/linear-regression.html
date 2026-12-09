@@ -559,7 +559,14 @@
                   &amp;=\boldsymbol\beta+(X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbb E[\boldsymbol\varepsilon\mid X]\\
                   &amp;=\boldsymbol\beta.
                   \end{aligned}\]</div>
-</div></dd></div><div><dt>How to validate</dt><dd>Plot residuals vs. individual predictors to look for systematic nonlinear patterns. Check for omitted confounders, reverse causality and measurement error. Use Durbin-Wu-Hausman to check for consistency
+</div></dd></div><div><dt>How to validate</dt><dd><p>Plot residuals vs. individual predictors to look for systematic nonlinear patterns. Check for omitted confounders, reverse causality and measurement error.</p>
+                <p><strong>Durbin–Wu–Hausman (DWH) test:</strong> tests whether suspected endogenous predictors can be treated as exogenous, using valid instrumental variables. Under the null hypothesis, OLS is consistent.</p>
+                <ol class="tight-steps">
+                  <li>Regress each suspected endogenous predictor on the instruments and all included exogenous predictors, and save the first-stage residuals.</li>
+                  <li>Fit the original regression, adding these first-stage residuals as extra predictors.</li>
+                  <li>Test whether their coefficients are jointly zero (a t-test for one residual, an F-test or appropriate robust Wald test for several).</li>
+                </ol>
+                <p>Rejecting the null provides evidence of endogeneity and OLS inconsistency, assuming valid and sufficiently relevant instruments. Failure to reject does not establish exogeneity.</p>
                 <div class="la-derivation">
 <h4>Why residual plots cannot establish exogeneity</h4>
 <p>The OLS normal equations imply</p>
@@ -595,7 +602,14 @@
                   &amp;=\sigma_{\varepsilon}^2(X^{\mathsf T}X)^{-1}.
                   \end{aligned}\]</div>
 <p>If homoskedasticity or error uncorrelatedness fails, this simplification is generally invalid, but the unbiasedness result from assumption 4 still holds. Under Gauss–Markov, OLS has minimum covariance among linear unbiased estimators.</p>
-</div></dd></div><div><dt>How to validate</dt><dd>Plot residuals vs. fitted values: look for a <strong>fanning effect</strong> (funnel shape or changing spread), indicating heteroskedasticity. Use the Breusch–Pagan or White test.</dd></div><div><dt>Potential remedies</dt><dd>Refit using a concave transformation of the response (e.g. \(\log y\) for positive responses, when appropriate), or use weighted least squares with weights \(w_i\propto 1/\operatorname{Var}(\varepsilon_i\mid X)\) when the error variances can be estimated. For inference with independent observations, consider heteroskedasticity-robust standard errors (e.g. HC3).</dd></div></dl>
+</div></dd></div><div><dt>How to validate</dt><dd>Plot residuals vs. fitted values: look for a <strong>fanning effect</strong> (funnel shape or changing spread), indicating heteroskedasticity. The Breusch–Pagan or White test can provide a formal check.
+                <p><strong>Breusch–Pagan (BP) test:</strong> tests the null hypothesis of constant conditional error variance against an alternative in which the variance depends on selected predictors.</p>
+                <ol class="tight-steps">
+                  <li>Fit the original OLS regression and obtain the residuals \(e_i=y_i-\hat y_i\).</li>
+                  <li>Regress the squared residuals \(e_i^2\) on the suspected variance predictors, including an intercept.</li>
+                  <li>Compute the studentized BP (Koenker) statistic \(LM=nR_{\mathrm{aux}}^2\), which is asymptotically \(\chi_q^2\) under the null with independent observations and suitable regularity conditions, where \(q\) is the number of auxiliary predictors excluding the intercept.</li>
+                </ol>
+                <p>A small p-value indicates evidence of heteroskedasticity. Consider robust standard errors or weighted least squares.</p></dd></div><div><dt>Potential remedies</dt><dd>Refit using a concave transformation of the response (e.g. \(\log y\) for positive responses, when appropriate), or use weighted least squares with weights \(w_i\propto 1/\operatorname{Var}(\varepsilon_i\mid X)\) when the error variances can be estimated. For inference with independent observations, consider heteroskedasticity-robust standard errors (e.g. HC3).</dd></div></dl>
 <h3>5b. No correlation between error terms</h3>
 <div class="math-block">\[\operatorname{Cov}(\varepsilon_i,\varepsilon_j\mid X)=0,\qquad i\ne j.\]</div>
 <dl class="assumption-practical"><div><dt>Why it is needed</dt><dd>If errors are correlated (e.g. in time-series data), OLS estimates remain unbiased provided exogeneity holds, but conventional standard errors can be biased, often downward when errors are positively correlated. This can lead to overly narrow confidence intervals and misleadingly small p-values, resulting in incorrect inference. OLS may also lose efficiency.
