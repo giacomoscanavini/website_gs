@@ -8,7 +8,7 @@ Static HTML/CSS/JavaScript website with three main pages:
 
 ## Reference guides and problem library
 
-All nine supplied standalone HTML documents are linked from the Side projects page.
+All eleven reference guides and problem libraries are linked from the Side projects page.
 
 - `projects/linear-algebra.html` — Linear Algebra
 - `projects/numerical-methods.html` — Numerical Methods
@@ -17,10 +17,12 @@ All nine supplied standalone HTML documents are linked from the Side projects pa
 - `projects/hypothesis_testing.html` — Hypothesis Testing
 - `projects/linear-regression.html` — Linear Regression
 - `projects/time-series-analysis.html` — Time Series Analysis
+- `projects/stochastic-processes.html` — Stochastic Processes
+- `projects/quantitative-finance.html` — Quantitative Finance
 - `projects/problems-bank.html` — Problem Library
 - `projects/sql-field-notes.html` — SQL Field Notes, including SQL Squid Game solutions
 
-All nine guide files were updated from the individually supplied HTML uploads.
+Ten guide files were updated or added from the supplied HTML uploads. SQL Field Notes was preserved unchanged.
 
 ## Interactive projects
 
