@@ -1089,6 +1089,17 @@
     .svd-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0;}
     .svd-grid > div {min-width:0;padding:10px 12px;border:1px solid #e8d9c7;border-radius:7px;background:#ffffff91;}
     .svd-grid h3 {margin:0 0 5px !important;}
+
+    #pca-steps {max-width:900px;margin:18px auto;container-type:inline-size}
+    #pca-steps .pca-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #pca-steps .pca-panel {min-width:0;background:white;border:1px solid #d6e0e6;border-radius:12px;text-align:center;padding:14px 8px 11px;color:#253a48}
+    #pca-steps .pca-heading {font-size:17px;line-height:1.35;font-weight:700}
+    #pca-steps .pca-detail {font-size:14px;line-height:1.4;color:#4e6374;margin-top:3px}
+    #pca-steps svg {display:block;width:100%;height:auto;max-width:414px;margin:6px auto 0;font:14px Arial,sans-serif;fill:#516779}
+    #pca-steps .pca-readout {display:flex;justify-content:center;align-items:center;gap:7px;font-size:14px;font-variant-numeric:tabular-nums;color:#42556a}
+    #pca-steps .pca-readout::before {content:"";border-radius:50%;width:10px;height:10px;background:#863d84;box-shadow:0 0 0 2px white,0 0 0 3px #863d84}
+    #pca-steps figcaption {margin:10px 2px 0;line-height:1.55;font-size:14px;color:#455b6b}
+    @container (max-width:598px) {#pca-steps .pca-panels {grid-template-columns:1fr}}
     .svd-surface {max-width:790px;margin:9px 0 12px;}
     .svd-surface > svg {width:100%;height:auto;display:block;}
     .svd-surface figcaption {font-size:13px;color:var(--secondary);margin:6px 0 0;}
@@ -5367,30 +5378,314 @@ y = np.<span class="fn">array</span>([<span class="num">6.</span>, <span class="
               <p><strong>Terminology:</strong> “loading” sometimes means the eigenvector weights <span class="inline-math">\(v_j\)</span>, but another common convention uses scaled loadings <span class="inline-math">\(\ell_j=\sqrt{\lambda_j}\,v_j\)</span>. Always state the convention being used.</p>
               <h3>5. Diagonalize the covariance</h3>
               <div class="math-block">\[\operatorname{Cov}(Z)=\frac{Z^{\mathsf T}Z}{N-1}=V^{\mathsf T}\widetilde\Sigma V=V^{\mathsf T}V\Lambda V^{\mathsf T}V=\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_p).\]</div>
-<figure class="svd-surface" style="max-width:980px;margin:18px auto;"><svg viewBox="0 0 980 600" role="img" aria-label="Original, centered, standardized, and PCA score data in four panels" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-    <feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#dbe4ea" flood-opacity="0.65"/>
-  </filter>
-  <marker id="marr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
-    <path d="M0,0 L8,4 L0,8 z" fill="#b8c6cf"/>
-  </marker>
-</defs>
-<style>
-  .card{fill:#ffffff;stroke:#d8e1e7;stroke-width:1.2}
-  .plotbg{fill:#f8fbfd;stroke:#dbe4e9;stroke-width:1}
-  .axis{stroke:#9eacb8;stroke-width:1.1}
-  .title{font:700 16px Arial, sans-serif; fill:#263947}
-  .subtitle{font:11px Arial, sans-serif; fill:#607383}
-  .label{font:11px Arial, sans-serif; fill:#4e6170}
-  .note{font:10.5px Arial, sans-serif; fill:#607383}
-  .point{fill:#5a8bbd; opacity:.78}
-  .pc1{stroke:#247f69; stroke-width:2.7; stroke-linecap:round}
-  .pc2{stroke:#c47a37; stroke-width:2.7; stroke-linecap:round}
-  .origin{fill:#263746}
-  .arrow{stroke:#b8c6cf; stroke-width:1.5; fill:none; marker-end:url(#marr)}
-</style>
-<path class="arrow" d="M 470 149 H 488"/><path class="arrow" d="M 252 270 V 284"/><path class="arrow" d="M 470 427 H 488"/><rect class="card" x="28" y="24" width="448" height="250" rx="14" filter="url(#shadow)"/><text class="title" x="252.0" y="52" text-anchor="middle">Original X</text><text class="subtitle" x="252.0" y="70" text-anchor="middle">Original feature scales</text><rect class="plotbg" x="118" y="80" width="250" height="150"/><line class="axis" x1="118" y1="174.31" x2="368" y2="174.31"/><circle class="point" cx="214.42" cy="152.29" r="3.1"/><circle class="point" cx="230.48" cy="157.27" r="3.1"/><circle class="point" cx="239.61" cy="156.68" r="3.1"/><circle class="point" cx="209.38" cy="146.76" r="3.1"/><circle class="point" cx="240.71" cy="154.34" r="3.1"/><circle class="point" cx="190.14" cy="155.10" r="3.1"/><circle class="point" cx="211.79" cy="159.94" r="3.1"/><circle class="point" cx="215.12" cy="149.85" r="3.1"/><circle class="point" cx="282.51" cy="147.94" r="3.1"/><circle class="point" cx="311.76" cy="149.08" r="3.1"/><circle class="point" cx="306.65" cy="143.48" r="3.1"/><circle class="point" cx="277.22" cy="144.30" r="3.1"/><circle class="point" cx="207.73" cy="156.05" r="3.1"/><circle class="point" cx="340.66" cy="140.86" r="3.1"/><circle class="point" cx="217.26" cy="153.03" r="3.1"/><circle class="point" cx="291.74" cy="146.86" r="3.1"/><circle class="point" cx="265.14" cy="152.28" r="3.1"/><circle class="point" cx="164.29" cy="165.38" r="3.1"/><circle class="point" cx="214.89" cy="148.75" r="3.1"/><circle class="point" cx="244.18" cy="150.86" r="3.1"/><circle class="point" cx="209.50" cy="154.33" r="3.1"/><circle class="point" cx="275.52" cy="145.68" r="3.1"/><circle class="point" cx="151.07" cy="171.49" r="3.1"/><circle class="point" cx="172.35" cy="158.83" r="3.1"/><circle class="point" cx="242.72" cy="138.51" r="3.1"/><circle class="point" cx="179.86" cy="165.68" r="3.1"/><circle class="point" cx="210.23" cy="151.19" r="3.1"/><circle class="point" cx="223.03" cy="148.89" r="3.1"/><circle class="point" cx="217.02" cy="149.77" r="3.1"/><circle class="point" cx="145.34" cy="167.06" r="3.1"/><circle class="point" cx="206.00" cy="157.91" r="3.1"/><circle class="point" cx="211.23" cy="161.53" r="3.1"/><circle class="point" cx="244.15" cy="151.37" r="3.1"/><circle class="point" cx="168.31" cy="153.26" r="3.1"/><circle class="point" cx="282.17" cy="149.98" r="3.1"/><circle class="point" cx="187.19" cy="169.44" r="3.1"/><circle class="point" cx="238.20" cy="151.56" r="3.1"/><circle class="point" cx="151.52" cy="158.15" r="3.1"/><circle class="point" cx="232.03" cy="153.97" r="3.1"/><circle class="point" cx="224.35" cy="143.73" r="3.1"/><circle class="point" cx="236.88" cy="152.95" r="3.1"/><circle class="point" cx="197.91" cy="156.93" r="3.1"/><line class="pc1" x1="145.02" y1="163.57" x2="306.51" y2="143.25"/><line class="pc2" x1="242.70" y1="201.86" x2="208.84" y2="104.97"/><circle class="origin" cx="225.77" cy="153.41" r="3.2"/><text class="label" x="378" y="228">x₁</text><text class="label" x="110" y="90" text-anchor="end">x₂</text><text class="note" x="462" y="260" text-anchor="end">Mean not at origin</text><rect class="card" x="504" y="24" width="448" height="250" rx="14" filter="url(#shadow)"/><text class="title" x="728.0" y="52" text-anchor="middle">Centered Xc</text><text class="subtitle" x="728.0" y="70" text-anchor="middle">Same covariance Σ</text><rect class="plotbg" x="594" y="80" width="250" height="150"/><line class="axis" x1="701.77" y1="80" x2="701.77" y2="230"/><line class="axis" x1="594" y1="153.41" x2="844" y2="153.41"/><circle class="point" cx="690.42" cy="152.29" r="3.1"/><circle class="point" cx="706.48" cy="157.27" r="3.1"/><circle class="point" cx="715.61" cy="156.68" r="3.1"/><circle class="point" cx="685.38" cy="146.76" r="3.1"/><circle class="point" cx="716.71" cy="154.34" r="3.1"/><circle class="point" cx="666.14" cy="155.10" r="3.1"/><circle class="point" cx="687.79" cy="159.94" r="3.1"/><circle class="point" cx="691.12" cy="149.85" r="3.1"/><circle class="point" cx="758.51" cy="147.94" r="3.1"/><circle class="point" cx="787.76" cy="149.08" r="3.1"/><circle class="point" cx="782.65" cy="143.48" r="3.1"/><circle class="point" cx="753.22" cy="144.30" r="3.1"/><circle class="point" cx="683.73" cy="156.05" r="3.1"/><circle class="point" cx="816.66" cy="140.86" r="3.1"/><circle class="point" cx="693.26" cy="153.03" r="3.1"/><circle class="point" cx="767.74" cy="146.86" r="3.1"/><circle class="point" cx="741.14" cy="152.28" r="3.1"/><circle class="point" cx="640.29" cy="165.38" r="3.1"/><circle class="point" cx="690.89" cy="148.75" r="3.1"/><circle class="point" cx="720.18" cy="150.86" r="3.1"/><circle class="point" cx="685.50" cy="154.33" r="3.1"/><circle class="point" cx="751.52" cy="145.68" r="3.1"/><circle class="point" cx="627.07" cy="171.49" r="3.1"/><circle class="point" cx="648.35" cy="158.83" r="3.1"/><circle class="point" cx="718.72" cy="138.51" r="3.1"/><circle class="point" cx="655.86" cy="165.68" r="3.1"/><circle class="point" cx="686.23" cy="151.19" r="3.1"/><circle class="point" cx="699.03" cy="148.89" r="3.1"/><circle class="point" cx="693.02" cy="149.77" r="3.1"/><circle class="point" cx="621.34" cy="167.06" r="3.1"/><circle class="point" cx="682.00" cy="157.91" r="3.1"/><circle class="point" cx="687.23" cy="161.53" r="3.1"/><circle class="point" cx="720.15" cy="151.37" r="3.1"/><circle class="point" cx="644.31" cy="153.26" r="3.1"/><circle class="point" cx="758.17" cy="149.98" r="3.1"/><circle class="point" cx="663.19" cy="169.44" r="3.1"/><circle class="point" cx="714.20" cy="151.56" r="3.1"/><circle class="point" cx="627.52" cy="158.15" r="3.1"/><circle class="point" cx="708.03" cy="153.97" r="3.1"/><circle class="point" cx="700.35" cy="143.73" r="3.1"/><circle class="point" cx="712.88" cy="152.95" r="3.1"/><circle class="point" cx="673.91" cy="156.93" r="3.1"/><line class="pc1" x1="621.02" y1="163.57" x2="782.51" y2="143.25"/><line class="pc2" x1="718.70" y1="201.86" x2="684.84" y2="104.97"/><circle class="origin" cx="701.77" cy="153.41" r="3.2"/><text class="label" x="854" y="228">x₁ centered</text><text class="label" x="586" y="90" text-anchor="end">x₂ centered</text><text class="note" x="938" y="260" text-anchor="end">Shifted to zero mean</text><rect class="card" x="28" y="302" width="448" height="250" rx="14" filter="url(#shadow)"/><text class="title" x="252.0" y="330" text-anchor="middle">Standardized X̃</text><text class="subtitle" x="252.0" y="348" text-anchor="middle">Unit variance in both features</text><rect class="plotbg" x="118" y="358" width="250" height="150"/><line class="axis" x1="226.09" y1="358" x2="226.09" y2="508"/><line class="axis" x1="118" y1="427.36" x2="368" y2="427.36"/><circle class="point" cx="214.96" cy="423.38" r="3.1"/><circle class="point" cx="230.71" cy="441.07" r="3.1"/><circle class="point" cx="239.67" cy="438.98" r="3.1"/><circle class="point" cx="210.01" cy="403.74" r="3.1"/><circle class="point" cx="240.75" cy="430.64" r="3.1"/><circle class="point" cx="191.13" cy="433.37" r="3.1"/><circle class="point" cx="212.37" cy="450.54" r="3.1"/><circle class="point" cx="215.64" cy="414.69" r="3.1"/><circle class="point" cx="281.77" cy="407.91" r="3.1"/><circle class="point" cx="310.47" cy="411.95" r="3.1"/><circle class="point" cx="305.46" cy="392.06" r="3.1"/><circle class="point" cx="276.58" cy="394.97" r="3.1"/><circle class="point" cx="208.39" cy="436.73" r="3.1"/><circle class="point" cx="338.83" cy="382.76" r="3.1"/><circle class="point" cx="217.74" cy="425.99" r="3.1"/><circle class="point" cx="290.83" cy="404.07" r="3.1"/><circle class="point" cx="264.73" cy="423.34" r="3.1"/><circle class="point" cx="165.76" cy="469.88" r="3.1"/><circle class="point" cx="215.42" cy="410.81" r="3.1"/><circle class="point" cx="244.16" cy="418.30" r="3.1"/><circle class="point" cx="210.13" cy="430.61" r="3.1"/><circle class="point" cx="274.91" cy="399.87" r="3.1"/><circle class="point" cx="152.79" cy="491.59" r="3.1"/><circle class="point" cx="173.68" cy="446.60" r="3.1"/><circle class="point" cx="242.73" cy="374.41" r="3.1"/><circle class="point" cx="181.04" cy="470.96" r="3.1"/><circle class="point" cx="210.84" cy="419.45" r="3.1"/><circle class="point" cx="223.41" cy="411.30" r="3.1"/><circle class="point" cx="217.51" cy="414.41" r="3.1"/><circle class="point" cx="147.17" cy="475.85" r="3.1"/><circle class="point" cx="206.69" cy="443.36" r="3.1"/><circle class="point" cx="211.83" cy="456.21" r="3.1"/><circle class="point" cx="244.12" cy="420.10" r="3.1"/><circle class="point" cx="169.70" cy="426.82" r="3.1"/><circle class="point" cx="281.44" cy="415.17" r="3.1"/><circle class="point" cx="188.23" cy="484.31" r="3.1"/><circle class="point" cx="238.29" cy="420.76" r="3.1"/><circle class="point" cx="153.24" cy="444.19" r="3.1"/><circle class="point" cx="232.24" cy="429.33" r="3.1"/><circle class="point" cx="224.70" cy="392.95" r="3.1"/><circle class="point" cx="237.00" cy="425.72" r="3.1"/><circle class="point" cx="198.75" cy="439.86" r="3.1"/><line class="pc1" x1="167.75" y1="462.36" x2="284.43" y2="392.36"/><line class="pc2" x1="284.43" y1="462.36" x2="167.75" y2="392.36"/><circle class="origin" cx="226.09" cy="427.36" r="3.2"/><text class="label" x="378" y="506">x̃₁</text><text class="label" x="110" y="368" text-anchor="end">x̃₂</text><text class="note" x="462" y="538" text-anchor="end">Scaled by feature SDs</text><rect class="card" x="504" y="302" width="448" height="250" rx="14" filter="url(#shadow)"/><text class="title" x="728.0" y="330" text-anchor="middle">PCA scores Z = X̃V</text><text class="subtitle" x="728.0" y="348" text-anchor="middle">Diagonal covariance Λ</text><rect class="plotbg" x="594" y="358" width="250" height="150"/><line class="axis" x1="717.22" y1="358" x2="717.22" y2="508"/><line class="axis" x1="594" y1="435.06" x2="844" y2="435.06"/><circle class="point" cx="714.82" cy="429.40" r="3.1"/><circle class="point" cx="707.53" cy="443.82" r="3.1"/><circle class="point" cx="714.14" cy="445.57" r="3.1"/><circle class="point" cx="729.60" cy="417.37" r="3.1"/><circle class="point" cx="722.10" cy="441.48" r="3.1"/><circle class="point" cx="693.31" cy="427.10" r="3.1"/><circle class="point" cx="689.39" cy="443.01" r="3.1"/><circle class="point" cx="722.88" cy="424.99" r="3.1"/><circle class="point" cx="764.05" cy="442.48" r="3.1"/><circle class="point" cx="775.72" cy="453.78" r="3.1"/><circle class="point" cx="790.68" cy="441.61" r="3.1"/><circle class="point" cx="772.75" cy="433.94" r="3.1"/><circle class="point" cx="699.51" cy="434.39" r="3.1"/><circle class="point" cx="816.66" cy="447.31" r="3.1"/><circle class="point" cx="714.00" cy="431.67" r="3.1"/><circle class="point" cx="772.27" cy="443.33" r="3.1"/><circle class="point" cx="741.32" cy="445.24" r="3.1"/><circle class="point" cx="647.47" cy="438.42" r="3.1"/><circle class="point" cx="726.21" cy="422.86" r="3.1"/><circle class="point" cx="734.85" cy="436.01" r="3.1"/><circle class="point" cx="705.85" cy="431.70" r="3.1"/><circle class="point" cx="767.53" cy="436.02" r="3.1"/><circle class="point" cx="621.34" cy="445.83" r="3.1"/><circle class="point" cx="672.31" cy="428.57" r="3.1"/><circle class="point" cx="772.97" cy="412.22" r="3.1"/><circle class="point" cx="654.64" cy="443.87" r="3.1"/><circle class="point" cx="716.12" cy="426.00" r="3.1"/><circle class="point" cx="730.02" cy="425.67" r="3.1"/><circle class="point" cx="724.13" cy="425.44" r="3.1"/><circle class="point" cx="632.31" cy="435.66" r="3.1"/><circle class="point" cx="692.73" cy="437.38" r="3.1"/><circle class="point" cx="684.07" cy="445.85" r="3.1"/><circle class="point" cx="733.23" cy="436.95" r="3.1"/><circle class="point" cx="687.72" cy="416.79" r="3.1"/><circle class="point" cx="757.44" cy="446.23" r="3.1"/><circle class="point" cx="646.63" cy="453.26" r="3.1"/><circle class="point" cx="729.55" cy="435.44" r="3.1"/><circle class="point" cx="663.58" cy="420.77" r="3.1"/><circle class="point" cx="718.73" cy="438.07" r="3.1"/><circle class="point" cx="746.96" cy="416.33" r="3.1"/><circle class="point" cx="724.46" cy="437.67" r="3.1"/><circle class="point" cx="691.61" cy="432.99" r="3.1"/><line class="pc1" x1="634.72" y1="435.06" x2="799.72" y2="435.06"/><line class="pc2" x1="717.22" y1="484.56" x2="717.22" y2="385.56"/><circle class="origin" cx="717.22" cy="435.06" r="3.2"/><text class="label" x="854" y="506">PC₁</text><text class="label" x="586" y="368" text-anchor="end">PC₂</text><text class="note" x="938" y="538" text-anchor="end">Coordinates in PC basis</text></svg></figure>
+              <figure id="pca-steps">
+                <div class="pca-panels">
+<div class="pca-panel"><div class="pca-heading">1. Original data</div><div class="pca-detail">Both features have mean 1.</div>
+<svg viewBox="0 29 400 244" role="img" aria-label="The observations are centered around (1, 1) and spread farther horizontally." xmlns="http://www.w3.org/2000/svg">
+<rect x="21" y="48" width="352" height="192" fill="#f8fbfd" stroke="#d9e4ea"/>
+<path d="M37 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="37" y="259">−4</text>
+<path d="M69 48 V240" stroke="#e0eaf0"/>
+<path d="M101 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="101" y="259">−2</text>
+<path d="M133 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="165" y="259">0</text>
+<path d="M197 48 V240" stroke="#e0eaf0"/>
+<path d="M229 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="229" y="259">2</text>
+<path d="M261 48 V240" stroke="#e0eaf0"/>
+<path d="M293 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="293" y="259">4</text>
+<path d="M325 48 V240" stroke="#e0eaf0"/>
+<path d="M357 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="357" y="259">6</text>
+<path d="M21 208 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="213">−2</text>
+<path d="M21 176 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="149">0</text>
+<path d="M21 112 H373" stroke="#e0eaf0"/>
+<path d="M21 80 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="85">2</text>
+<path d="M21 144 H373" stroke="#879ba9" stroke-width="1.5"/>
+<path d="M165 48 V240" stroke="#879ba9" stroke-width="1.5"/>
+<text x="173" y="44" font-weight="bold" font-size="16" fill="#304a60">x₂</text>
+<text text-anchor="end" x="366" y="135" font-size="16" font-weight="bold" fill="#304a60">x₁</text>
+<g fill="#437eb5" fill-opacity=".77">
+<circle cx="180.7504" cy="109.3387" r="4.1"/>
+<circle cx="203.7432" cy="121.1753" r="4.1"/>
+<circle cx="216.8235" cy="119.7769" r="4.1"/>
+<circle cx="173.5241" cy="96.1973" r="4.1"/>
+<circle cx="218.4001" cy="114.1964" r="4.1"/>
+<circle cx="145.9620" cy="116.0231" r="4.1"/>
+<circle cx="176.9694" cy="127.5118" r="4.1"/>
+<circle cx="181.7431" cy="103.5241" r="4.1"/>
+<circle cx="278.2835" cy="98.9875" r="4.1"/>
+<circle cx="320.1814" cy="101.6907" r="4.1"/>
+<circle cx="312.8675" cy="88.3820" r="4.1"/>
+<circle cx="270.7068" cy="90.3292" r="4.1"/>
+<circle cx="171.1591" cy="118.2713" r="4.1"/>
+<circle cx="361.5830" cy="82.1593" r="4.1"/>
+<circle cx="184.8088" cy="111.0851" r="4.1"/>
+<circle cx="291.5098" cy="96.4181" r="4.1"/>
+<circle cx="253.4075" cy="109.3119" r="4.1"/>
+<circle cx="108.9254" cy="140.4525" r="4.1"/>
+<circle cx="181.4219" cy="100.9279" r="4.1"/>
+<circle cx="223.3782" cy="105.9396" r="4.1"/>
+<circle cx="173.6993" cy="114.1764" r="4.1"/>
+<circle cx="268.2689" cy="93.6078" r="4.1"/>
+<circle cx="89.9910" cy="154.9789" r="4.1"/>
+<circle cx="120.4875" cy="124.8755" r="4.1"/>
+<circle cx="131.2320" cy="141.1751" r="4.1"/>
+<circle cx="174.7358" cy="106.7091" r="4.1"/>
+<circle cx="193.0862" cy="101.2558" r="4.1"/>
+<circle cx="184.4730" cy="103.3367" r="4.1"/>
+<circle cx="81.7866" cy="144.4471" r="4.1"/>
+<circle cx="168.6774" cy="122.7076" r="4.1"/>
+<circle cx="176.1810" cy="131.3057" r="4.1"/>
+<circle cx="223.3198" cy="107.1440" r="4.1"/>
+<circle cx="114.6772" cy="111.6404" r="4.1"/>
+<circle cx="277.8017" cy="103.8453" r="4.1"/>
+<circle cx="141.7284" cy="150.1078" r="4.1"/>
+<circle cx="214.8089" cy="107.5856" r="4.1"/>
+<circle cx="90.6480" cy="123.2629" r="4.1"/>
+<circle cx="205.9767" cy="113.3199" r="4.1"/>
+<circle cx="194.9694" cy="88.9776" r="4.1"/>
+<circle cx="212.9257" cy="110.9044" r="4.1"/>
+<circle cx="157.0861" cy="120.3657" r="4.1"/>
+</g>
+<circle cx="221.2906" cy="76.5722" r="7.5" fill="#fff" stroke="#863d84" stroke-width="1.5"/>
+<circle cx="221.2906" cy="76.5722" r="5" fill="#863d84"/>
+</svg><div class="pca-readout">Same point (1.76, 2.11)</div></div>
+<div class="pca-panel"><div class="pca-heading">2. Centered data</div><div class="pca-detail">Subtract each feature’s mean.</div>
+<svg viewBox="0 29 400 244" role="img" aria-label="The same observations shift left one unit and down one unit." xmlns="http://www.w3.org/2000/svg">
+<rect x="21" y="48" width="352" height="192" fill="#f8fbfd" stroke="#d9e4ea"/>
+<path d="M37 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="37" y="259">−4</text>
+<path d="M69 48 V240" stroke="#e0eaf0"/>
+<path d="M101 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="101" y="259">−2</text>
+<path d="M133 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="165" y="259">0</text>
+<path d="M197 48 V240" stroke="#e0eaf0"/>
+<path d="M229 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="229" y="259">2</text>
+<path d="M261 48 V240" stroke="#e0eaf0"/>
+<path d="M293 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="293" y="259">4</text>
+<path d="M325 48 V240" stroke="#e0eaf0"/>
+<path d="M357 48 V240" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="357" y="259">6</text>
+<path d="M21 208 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="213">−2</text>
+<path d="M21 176 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="149">0</text>
+<path d="M21 112 H373" stroke="#e0eaf0"/>
+<path d="M21 80 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="85">2</text>
+<path d="M21 144 H373" stroke="#879ba9" stroke-width="1.5"/>
+<path d="M165 48 V240" stroke="#879ba9" stroke-width="1.5"/>
+<text x="173" y="44" font-weight="bold" font-size="16" fill="#304a60">x₂ − μ₂</text>
+<text text-anchor="end" x="366" y="135" font-size="16" font-weight="bold" fill="#304a60">x₁ − μ₁</text>
+<g fill="#437eb5" fill-opacity=".77">
+<circle cx="148.7504" cy="141.3387" r="4.1"/>
+<circle cx="171.7432" cy="153.1753" r="4.1"/>
+<circle cx="184.8235" cy="151.7769" r="4.1"/>
+<circle cx="141.5241" cy="128.1973" r="4.1"/>
+<circle cx="186.4001" cy="146.1964" r="4.1"/>
+<circle cx="113.9620" cy="148.0231" r="4.1"/>
+<circle cx="144.9694" cy="159.5118" r="4.1"/>
+<circle cx="149.7431" cy="135.5241" r="4.1"/>
+<circle cx="246.2835" cy="130.9875" r="4.1"/>
+<circle cx="288.1814" cy="133.6907" r="4.1"/>
+<circle cx="280.8675" cy="120.3820" r="4.1"/>
+<circle cx="238.7068" cy="122.3292" r="4.1"/>
+<circle cx="139.1591" cy="150.2713" r="4.1"/>
+<circle cx="329.5830" cy="114.1593" r="4.1"/>
+<circle cx="152.8088" cy="143.0851" r="4.1"/>
+<circle cx="259.5098" cy="128.4181" r="4.1"/>
+<circle cx="221.4075" cy="141.3119" r="4.1"/>
+<circle cx="76.9254" cy="172.4525" r="4.1"/>
+<circle cx="149.4219" cy="132.9279" r="4.1"/>
+<circle cx="191.3782" cy="137.9396" r="4.1"/>
+<circle cx="141.6993" cy="146.1764" r="4.1"/>
+<circle cx="236.2689" cy="125.6078" r="4.1"/>
+<circle cx="57.9910" cy="186.9789" r="4.1"/>
+<circle cx="88.4875" cy="156.8755" r="4.1"/>
+<circle cx="99.2320" cy="173.1751" r="4.1"/>
+<circle cx="142.7358" cy="138.7091" r="4.1"/>
+<circle cx="161.0862" cy="133.2558" r="4.1"/>
+<circle cx="152.4730" cy="135.3367" r="4.1"/>
+<circle cx="49.7866" cy="176.4471" r="4.1"/>
+<circle cx="136.6774" cy="154.7076" r="4.1"/>
+<circle cx="144.1810" cy="163.3057" r="4.1"/>
+<circle cx="191.3198" cy="139.1440" r="4.1"/>
+<circle cx="82.6772" cy="143.6404" r="4.1"/>
+<circle cx="245.8017" cy="135.8453" r="4.1"/>
+<circle cx="109.7284" cy="182.1078" r="4.1"/>
+<circle cx="182.8089" cy="139.5856" r="4.1"/>
+<circle cx="58.6480" cy="155.2629" r="4.1"/>
+<circle cx="173.9767" cy="145.3199" r="4.1"/>
+<circle cx="162.9694" cy="120.9776" r="4.1"/>
+<circle cx="180.9257" cy="142.9044" r="4.1"/>
+<circle cx="125.0861" cy="152.3657" r="4.1"/>
+</g>
+<circle cx="189.2906" cy="108.5722" r="7.5" fill="#fff" stroke="#863d84" stroke-width="1.5"/>
+<circle cx="189.2906" cy="108.5722" r="5" fill="#863d84"/>
+</svg><div class="pca-readout">Same point (0.76, 1.11)</div></div>
+<div class="pca-panel"><div class="pca-heading">3. Standardized data</div><div class="pca-detail">Divide by the sample SDs (2 and 0.55).</div>
+<svg viewBox="0 -7 400 316" role="img" aria-label="Both features have unit variance. Dashed lines show the principal directions at plus and minus 45 degrees." xmlns="http://www.w3.org/2000/svg">
+<rect x="21" y="12" width="352" height="264" fill="#f8fbfd" stroke="#d9e4ea"/>
+<path d="M21 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="21" y="295">−4</text>
+<path d="M65 12 V276" stroke="#e0eaf0"/>
+<path d="M109 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="109" y="295">−2</text>
+<path d="M153 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="197" y="295">0</text>
+<path d="M241 12 V276" stroke="#e0eaf0"/>
+<path d="M285 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="285" y="295">2</text>
+<path d="M329 12 V276" stroke="#e0eaf0"/>
+<path d="M373 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="373" y="295">4</text>
+<path d="M21 232 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="237">−2</text>
+<path d="M21 188 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="149">0</text>
+<path d="M21 100 H373" stroke="#e0eaf0"/>
+<path d="M21 56 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="61">2</text>
+<path d="M21 144 H373" stroke="#879ba9" stroke-width="1.5"/>
+<path d="M197 12 V276" stroke="#879ba9" stroke-width="1.5"/>
+<text x="205" y="8" font-weight="bold" font-size="16" fill="#304a60">x̃₂</text>
+<text text-anchor="end" x="366" y="135" font-size="16" font-weight="bold" fill="#304a60">x̃₁</text>
+<path d="M65 276 L329 12" stroke="#15755e" stroke-dasharray="6 4" stroke-width="2.2"/>
+<text text-anchor="middle" x="345.72" y="33.120000000000005" font-weight="bold" font-size="17" fill="#15755e">v₁</text>
+<path d="M329 276 L65 12" stroke="#ac581e" stroke-dasharray="6 4" stroke-width="2.2"/>
+<text text-anchor="middle" x="48.28" y="33.120000000000005" font-weight="bold" font-size="17" fill="#ac581e">v₂</text>
+<g fill="#437eb5" fill-opacity=".77">
+<circle cx="185.8284" cy="137.3467" r="4.1"/>
+<circle cx="201.6359" cy="166.9382" r="4.1"/>
+<circle cx="210.6286" cy="163.4421" r="4.1"/>
+<circle cx="180.8603" cy="104.4932" r="4.1"/>
+<circle cx="211.7126" cy="149.4911" r="4.1"/>
+<circle cx="161.9114" cy="154.0578" r="4.1"/>
+<circle cx="183.2289" cy="182.7795" r="4.1"/>
+<circle cx="186.5109" cy="122.8102" r="4.1"/>
+<circle cx="252.8824" cy="111.4687" r="4.1"/>
+<circle cx="281.6872" cy="118.2268" r="4.1"/>
+<circle cx="276.6589" cy="84.9551" r="4.1"/>
+<circle cx="247.6735" cy="89.8229" r="4.1"/>
+<circle cx="179.2344" cy="159.6784" r="4.1"/>
+<circle cx="310.1508" cy="69.3982" r="4.1"/>
+<circle cx="188.6185" cy="141.7127" r="4.1"/>
+<circle cx="261.9755" cy="105.0452" r="4.1"/>
+<circle cx="235.7802" cy="137.2798" r="4.1"/>
+<circle cx="136.4487" cy="215.1312" r="4.1"/>
+<circle cx="186.2901" cy="116.3198" r="4.1"/>
+<circle cx="215.1350" cy="128.8490" r="4.1"/>
+<circle cx="180.9808" cy="149.4409" r="4.1"/>
+<circle cx="245.9974" cy="98.0196" r="4.1"/>
+<circle cx="123.4313" cy="251.4473" r="4.1"/>
+<circle cx="144.3976" cy="176.1887" r="4.1"/>
+<circle cx="151.7845" cy="216.9378" r="4.1"/>
+<circle cx="181.6933" cy="130.7727" r="4.1"/>
+<circle cx="194.3093" cy="117.1395" r="4.1"/>
+<circle cx="188.3877" cy="122.3418" r="4.1"/>
+<circle cx="117.7908" cy="225.1177" r="4.1"/>
+<circle cx="177.5282" cy="170.7689" r="4.1"/>
+<circle cx="182.6870" cy="192.2642" r="4.1"/>
+<circle cx="215.0949" cy="131.8600" r="4.1"/>
+<circle cx="140.4031" cy="143.1011" r="4.1"/>
+<circle cx="252.5512" cy="123.6131" r="4.1"/>
+<circle cx="159.0008" cy="239.2694" r="4.1"/>
+<circle cx="209.2436" cy="132.9640" r="4.1"/>
+<circle cx="123.8830" cy="172.1573" r="4.1"/>
+<circle cx="203.1715" cy="147.2998" r="4.1"/>
+<circle cx="195.6040" cy="86.4439" r="4.1"/>
+<circle cx="207.9489" cy="141.2610" r="4.1"/>
+<circle cx="169.5592" cy="164.9142" r="4.1"/>
+</g>
+<circle cx="213.6998" cy="55.4305" r="7.5" fill="#fff" stroke="#863d84" stroke-width="1.5"/>
+<circle cx="213.6998" cy="55.4305" r="5" fill="#863d84"/>
+</svg><div class="pca-readout">Same point (0.38, 2.01)</div></div>
+<div class="pca-panel"><div class="pca-heading">4. PCA scores</div><div class="pca-detail">Project onto the two dashed directions.</div>
+<svg viewBox="0 -7 400 316" role="img" aria-label="The same standardized cloud in the principal component basis has zero cross-covariance." xmlns="http://www.w3.org/2000/svg">
+<rect x="21" y="12" width="352" height="264" fill="#f8fbfd" stroke="#d9e4ea"/>
+<path d="M21 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="21" y="295">−4</text>
+<path d="M65 12 V276" stroke="#e0eaf0"/>
+<path d="M109 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="109" y="295">−2</text>
+<path d="M153 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="197" y="295">0</text>
+<path d="M241 12 V276" stroke="#e0eaf0"/>
+<path d="M285 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="285" y="295">2</text>
+<path d="M329 12 V276" stroke="#e0eaf0"/>
+<path d="M373 12 V276" stroke="#e0eaf0"/>
+<text text-anchor="middle" x="373" y="295">4</text>
+<path d="M21 232 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="237">−2</text>
+<path d="M21 188 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="149">0</text>
+<path d="M21 100 H373" stroke="#e0eaf0"/>
+<path d="M21 56 H373" stroke="#e0eaf0"/>
+<text text-anchor="end" x="16" y="61">2</text>
+<path d="M21 144 H373" stroke="#15755e" stroke-width="2.2"/>
+<path d="M197 12 V276" stroke="#ac581e" stroke-width="2.2"/>
+<text x="205" y="8" font-weight="bold" font-size="16" fill="#ac581e">PC₂</text>
+<text text-anchor="end" x="366" y="135" font-size="16" font-weight="bold" fill="#15755e">PC₁</text>
+<g fill="#437eb5" fill-opacity=".77">
+<circle cx="193.8051" cy="131.3959" r="4.1"/>
+<circle cx="184.0583" cy="163.4979" r="4.1"/>
+<circle cx="192.8892" cy="167.3846" r="4.1"/>
+<circle cx="213.5230" cy="104.6520" r="4.1"/>
+<circle cx="203.5206" cy="158.2862" r="4.1"/>
+<circle cx="165.0766" cy="126.3005" r="4.1"/>
+<circle cx="159.8411" cy="161.6836" r="4.1"/>
+<circle cx="204.5665" cy="121.5996" r="4.1"/>
+<circle cx="259.5179" cy="160.5118" r="4.1"/>
+<circle cx="275.1073" cy="185.6585" r="4.1"/>
+<circle cx="295.0784" cy="158.5763" r="4.1"/>
+<circle cx="271.1405" cy="141.5226" r="4.1"/>
+<circle cx="173.3515" cy="142.5241" r="4.1"/>
+<circle cx="329.7611" cy="171.2583" r="4.1"/>
+<circle cx="192.6908" cy="136.4560" r="4.1"/>
+<circle cx="270.4898" cy="162.3994" r="4.1"/>
+<circle cx="229.1736" cy="166.6698" r="4.1"/>
+<circle cx="103.8864" cy="151.4811" r="4.1"/>
+<circle cx="208.9998" cy="116.8541" r="4.1"/>
+<circle cx="220.5368" cy="146.1100" r="4.1"/>
+<circle cx="181.8254" cy="136.5200" r="4.1"/>
+<circle cx="264.1594" cy="146.1333" r="4.1"/>
+<circle cx="69.0024" cy="167.9558" r="4.1"/>
+<circle cx="137.0436" cy="129.5654" r="4.1"/>
+<circle cx="113.4530" cy="163.6026" r="4.1"/>
+<circle cx="195.5297" cy="123.8234" r="4.1"/>
+<circle cx="214.0906" cy="123.1041" r="4.1"/>
+<circle cx="206.2248" cy="122.5956" r="4.1"/>
+<circle cx="83.6318" cy="145.3495" r="4.1"/>
+<circle cx="164.3029" cy="149.1598" r="4.1"/>
+<circle cx="152.7512" cy="168.0071" r="4.1"/>
+<circle cx="218.3793" cy="148.2107" r="4.1"/>
+<circle cx="157.6156" cy="103.3443" r="4.1"/>
+<circle cx="250.6963" cy="168.8649" r="4.1"/>
+<circle cx="102.7648" cy="184.4961" r="4.1"/>
+<circle cx="213.4612" cy="144.8539" r="4.1"/>
+<circle cx="125.3882" cy="112.2087" r="4.1"/>
+<circle cx="199.0306" cy="150.6972" r="4.1"/>
+<circle cx="236.7112" cy="102.3145" r="4.1"/>
+<circle cx="206.6788" cy="149.8053" r="4.1"/>
+<circle cx="162.8079" cy="139.3850" r="4.1"/>
+</g>
+<circle cx="271.4367" cy="93.1804" r="7.5" fill="#fff" stroke="#863d84" stroke-width="1.5"/>
+<circle cx="271.4367" cy="93.1804" r="5" fill="#863d84"/>
+</svg><div class="pca-readout">Same point (1.69, 1.15)</div></div>
+                </div>
+                <figcaption><strong>Follow the purple point.</strong> Each grid square spans one unit in both directions. Centering shifts all 42 points together. Standardization rescales each feature separately, so the cloud can look steeper while the feature axes stay fixed.</figcaption>
+              </figure>
+              <p><strong>Why are the dashed lines at 45°?</strong> They show the principal directions of the standardized data. Here the two features have equal variance and positive correlation (\(r\approx0.734\)), so \(v_1=(1,1)^{\mathsf T}/\sqrt{2}\) and \(v_2=(-1,1)^{\mathsf T}/\sqrt{2}\). Only the last panel uses these directions as coordinate axes. The change of basis preserves distances between standardized points and gives score variances \(1+r\) and \(1-r\).</p>
               <p>The principal-component scores are <strong>uncorrelated</strong> with one another; the variance of component <span class="inline-math">\(j\)</span> equals <span class="inline-math">\(\lambda_j\)</span>.</p>
               <div class="whitening-result"><strong>Result</strong><div class="math-block">\[\boxed{Z=\widetilde XV,\qquad \operatorname{Cov}(Z)=\Lambda,\qquad \widetilde\Sigma=V\Lambda V^{\mathsf T}}\]</div></div>
             </div>
